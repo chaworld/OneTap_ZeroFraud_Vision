@@ -1,4 +1,4 @@
-"""由 iOS App 的 DecisionEngine 搬來的純函式規則（spec §5.4）。"""
+"""判定等級的純函式規則。"""
 from __future__ import annotations
 
 import re
@@ -23,7 +23,7 @@ def is_restricted_official(host: str) -> bool:
 def is_young_domain(h: HopEvidence) -> bool:
     """網域年輕（< 30 天）。WHOIS 有值就以 WHOIS 為準；WHOIS 拿不到時，才用 crt.sh 的最早憑證日期補位。
 
-    crt.sh 是輔助訊號（spec §5.4）：它只在這裡讓判定變嚴；failed／too_many／skipped／沒有年齡一律不成立，
+    crt.sh 是輔助訊號：它只在這裡讓判定變嚴；failed／too_many／skipped／沒有年齡一律不成立，
     而且 adjudicate_hop 的其他條件完全不讀 cert_*，所以 crt.sh 失敗絕不會讓判定變成 unknown。
     """
     if h.domain_age_days is not None:
@@ -43,7 +43,7 @@ def adjudicate_hop(h: HopEvidence) -> Level:
         or (h.lookalike is not None and h.lookalike_level != "potential")  # 仿冒網域硬規則（不寫黑名單）
     ):
         return Level.HIGH_RISK
-    # 3. 潛在風險；頁面內容命中注入樣式本身就是一條風險證據（spec §6 檢索護欄）
+    # 3. 潛在風險；頁面內容命中注入樣式本身就是一條風險證據
     if 1 <= h.vt_positives <= 3 or h.injection_suspected or h.lookalike is not None:  # 後者＝名稱相同、後綴不同
         return Level.POTENTIAL_RISK
     # 5. 全部乾淨才是 safe；其餘（含第 4 條查詢失敗、第 6 條其他）都是 unknown

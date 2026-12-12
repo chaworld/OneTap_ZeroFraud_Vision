@@ -3,7 +3,7 @@ package com.example.one_fraud_vision.core
 import java.text.Normalizer
 
 /**
- * 規則比對前的文字正規化(移植自 iOS TextNormalizer)。只用來比對,不改送出的文字。
+ * 規則比對前的文字正規化。只用來比對,不改送出的文字。
  * 步驟:NFKC → 移除零寬字元 → 簡轉繁(可注入)→ 台灣用字修正 → 刪除兩個漢字之間的空白/標點/符號。
  */
 object TextNormalizer {

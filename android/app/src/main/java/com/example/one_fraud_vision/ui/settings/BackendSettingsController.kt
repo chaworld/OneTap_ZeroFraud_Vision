@@ -11,7 +11,7 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
-/** 後端設定頁的固定文案(對照 iOS BackendSettingsSheet)。 */
+/** 後端設定頁的固定文案。 */
 object BackendSettingsCopy {
     const val TITLE = "後端設定"
     const val URL_LABEL = "後端網址"

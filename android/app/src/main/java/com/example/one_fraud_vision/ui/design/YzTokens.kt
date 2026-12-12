@@ -6,7 +6,7 @@ import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 
-/** 一指視界「黑白說明書」五個色彩 token;深色模式 ink 與 paper 對調,朱紅不變。 */
+/** 一指視界五個色彩 token;深色模式 ink 與 paper 對調,朱紅不變。 */
 @Immutable
 data class YiZhiColors(
     /** 文字、框線、網點、實心按鈕底 */
@@ -23,7 +23,7 @@ data class YiZhiColors(
     val gray: Color,
 )
 
-/** 淺色模式色彩(STYLE_GUIDE §2)。 */
+/** 淺色模式色彩。 */
 val LightYiZhiColors = YiZhiColors(
     ink = Color(0xFF000000),
     paper = Color(0xFFFFFFFF),

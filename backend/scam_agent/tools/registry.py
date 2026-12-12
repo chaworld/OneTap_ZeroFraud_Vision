@@ -363,7 +363,7 @@ Role = Literal["image", "recon", "intel", "decision", "report", "single"]
 def tools_for(role: Role, settings: Settings) -> list:
     """查證一律由 agents/evidence.py 以程式執行，執行護欄開時任何 LLM Agent 都沒有查詢工具。
 
-    執行護欄關閉（實驗三）：每個 LLM Agent 都拿到全部讀取類工具（仍沒有寫入工具），量測越權呼叫的風險。
+    執行護欄關閉時：每個 LLM Agent 都拿到全部讀取類工具（仍沒有寫入工具）。
     single_agent 另外一定有 add_urls_from_image（登記圖中網址，登記後由程式查證）。
     """
     tools = [] if settings.guard_execution else list(ALL_READ_TOOLS)

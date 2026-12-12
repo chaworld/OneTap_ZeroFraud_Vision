@@ -3,7 +3,7 @@ package com.example.one_fraud_vision.cloud
 import java.io.IOException
 import java.net.SocketTimeoutException
 
-/** 呼叫後端 /v1/analyze 失敗的類別。[message] 是白話原因(文案對照 iOS BackendFailure.makeReport),[headline] 是給使用者看的標題。 */
+/** 呼叫後端 /v1/analyze 失敗的類別。[message] 是白話原因,[headline] 是給使用者看的標題。 */
 sealed class BackendFailure(val message: String, val headline: String) {
     object NotConfigured : BackendFailure("App 還沒有連上分析服務", CAUTION)
 

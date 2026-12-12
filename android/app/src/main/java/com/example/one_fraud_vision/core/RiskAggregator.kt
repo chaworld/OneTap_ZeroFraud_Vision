@@ -21,7 +21,7 @@ object RiskAggregator {
     private const val BLACKLIST_CONCLUSION = "網址在 165 詐騙名單中，不要點連結"
     private const val INJECTION_CONCLUSION = "內容符合已知詐騙手法，不要照做"
     private const val IMPERSONATION_CONCLUSION = "疑似冒名的帳務通知，不要點信中連結"
-    /** high 話術地端攔截的結論與行動建議(對齊 iOS OnDeviceAnalyzer.makeBlockedReport,沒有黑名單網址時)。 */
+    /** high 話術地端攔截的結論與行動建議(沒有黑名單網址時)。 */
     const val SCAM_PATTERN_CONCLUSION = "內容符合已知詐騙手法，不要照做"
     val SCAM_PATTERN_ACTIONS = listOf(
         "不要點連結、不要加對方指定的 LINE。",
@@ -29,7 +29,7 @@ object RiskAggregator {
         "已經匯款或洩漏資料，立刻撥打 165。"
     )
 
-    /** 判低但有網址而上雲、雲端失敗時的結論與行動建議(對齊 iOS BackendFailure.makeReport 的 .other,等級「可疑」)。 */
+    /** 判低但有網址而上雲、雲端失敗時的結論與行動建議(等級「可疑」)。 */
     const val CLOUD_FAILED_URL_CONCLUSION = "這次沒有檢查成功，請保持警覺"
     val CLOUD_FAILED_URL_ACTIONS = listOf(
         "先不要點連結，也不要提供個人資料或驗證碼。",
@@ -37,7 +37,7 @@ object RiskAggregator {
         "不確定時請撥 165 反詐騙專線詢問。"
     )
 
-    /** 話術規則命中的理由(對齊 iOS:「話術符合已知詐騙手法：<類別>」)。 */
+    /** 話術規則命中的理由(「話術符合已知詐騙手法：<類別>」)。 */
     fun scamPatternReason(hit: ScamPatternHit): String = "話術符合已知詐騙手法：${hit.category}"
     private val IMPERSONATION_ACTIONS = listOf(
         "不要點訊息裡的連結，也不要登入或付款。",
@@ -110,7 +110,7 @@ object RiskAggregator {
         )
 
     /**
-     * high 話術規則命中、沒有黑名單命中與仿冒網域時,在地端直接判高(對齊 iOS highHits 地端結案):
+     * high 話術規則命中、沒有黑名單命中與仿冒網域時,在地端直接判高:
      * 不跑 SLM、不上雲,理由逐條列出命中的話術類別。可請雲端再確認(呼叫端保留可重送的請求)。
      * 判定來源用 [DecisionSource.RULE_FALLBACK](規則判定);沒有專屬的來源值。
      */
@@ -147,7 +147,7 @@ object RiskAggregator {
 
     /**
      * 圖中讀不到任何文字、又沒辦法先模糊人臉(偵測或編碼失敗):不送雲端,手機端直接「無法判定」,
-     * 呼叫端不存歷史(對齊 iOS RiskReport.imageCannotBeChecked)。
+     * 呼叫端不存歷史。
      */
     fun decideUnsafeImage(): FinalVerdict =
         FinalVerdict(
@@ -157,7 +157,7 @@ object RiskAggregator {
 
     /**
      * [blacklistReasons] 非 null 時取代預設的「命中 165 詐騙網址黑名單」理由(呼叫端依命中來源產生的文字,
-     * 網址須已去掉 query)。[scamHighHits] 是同時命中的 high 話術規則:只在黑名單命中時補上理由(對齊 iOS highAlongside),
+     * 網址須已去掉 query)。[scamHighHits] 是同時命中的 high 話術規則:只在黑名單命中時補上理由,
      * 其餘情況不影響結果。
      */
     fun decide(
@@ -213,12 +213,12 @@ object RiskAggregator {
     }
 
     /**
-     * 上雲後的彙整(黑名單未命中)。規則(使用者 2026-11-29 拍板):
+     * 上雲後的彙整(黑名單未命中)。規則:
      * - 雲端成功:雲端判決就是最終決定。等級、結論、行動建議都照雲端(雲端沒給文字才用等級預設),
      *   注入、冒名、仿冒網域、話術規則、手機端等級都不再抬高或保留;注入與冒名只補在理由裡供參考。
      * - 雲端失敗(含不呼叫雲端模式):一律判「可疑」(等級中),不論上雲原因與手機端等級。
      *   理由列出失敗原因、上雲原因與命中的規則線索。
-     * [slmDetail] 是 SLM 異常的簡述(只用於理由文字)。[local]、[urlsPresent] 保留給呼叫端相容,不影響結果。雲端文字顯示前先過 [OutputSanitizer]。
+     * [slmDetail] 是 SLM 異常的簡述(只用於理由文字)。[local]、[urlsPresent] 不影響結果。雲端文字顯示前先過 [OutputSanitizer]。
      */
     @Suppress("UNUSED_PARAMETER")
     fun decideWithCloud(

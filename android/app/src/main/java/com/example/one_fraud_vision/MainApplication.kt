@@ -47,7 +47,7 @@ class MainApplication : Application() {
     val pipeline: AnalysisPipeline by lazy { createPipeline(cloudEnabled = true) }
 
     /**
-     * 建立分析管線。[cloudEnabled] = false 是「不呼叫雲端」模式(Debug 跑分用):需要上雲時一律當作雲端失敗、不送請求。
+     * 建立分析管線。[cloudEnabled] = false 時不呼叫雲端:需要上雲時一律當作雲端失敗、不送請求。
      * 每次呼叫都建新的管線;ML Kit 等元件各自延遲建立。
      */
     fun createPipeline(cloudEnabled: Boolean): AnalysisPipeline =

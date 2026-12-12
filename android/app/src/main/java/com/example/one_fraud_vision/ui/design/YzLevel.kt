@@ -13,7 +13,7 @@ enum class YzFill { DANGER_SOLID, PAPER, GRAY }
 enum class YzFrame { NONE, HATCH, THIN, DASHED, DOTTED }
 
 /**
- * 一個等級的視覺規格(STYLE_GUIDE §7),純數值,不依賴 Compose。
+ * 一個等級的視覺規格,純數值,不依賴 Compose。
  * @property label 徽章與銘板上的字
  * @property badgeGlyph 徽章前綴符號,危險「✕」、安全「✓」、無法判定「?」,其餘沒有
  * @property fill 填色
@@ -59,7 +59,7 @@ fun levelScaleAccessibilityLabel(current: YzLevel): String =
 
 /** 版面規則的純數值,供畫面與測試共用。 */
 object YzLayoutRules {
-    /** 系統字型縮放達到這個值,銘板與量尺改直排(STYLE_GUIDE §12)。 */
+    /** 系統字型縮放達到這個值,銘板與量尺改直排。 */
     const val STACK_FONT_SCALE = 1.5f
 
     /** 量尺中「本次」徽章的縮放比例。 */
@@ -68,7 +68,7 @@ object YzLayoutRules {
     /** 量尺中其餘徽章的縮放比例。 */
     const val SCALE_OTHER = 0.86f
 
-    /** 量尺中「本次」徽章的 3dp 外框與徽章之間的間距(dp),STYLE_GUIDE §8 規定 padding(6.dp)。 */
+    /** 量尺中「本次」徽章的 3dp 外框與徽章之間的間距(dp)。 */
     const val SCALE_RING_GAP_DP = 6f
 
     /** 字型縮放是否大到需要改成直排。 */

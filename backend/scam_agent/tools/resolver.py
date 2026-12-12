@@ -155,7 +155,7 @@ async def _resolve(url: str, max_hops: int, chain: list[str]) -> tuple[RedirectC
     chain.append(url)
     final = url
     redirects = 0
-    meta_used = False  # spec 6.1: follow at most one meta-refresh layer
+    meta_used = False  # follow at most one meta-refresh layer
     current = url
     while True:
         try:

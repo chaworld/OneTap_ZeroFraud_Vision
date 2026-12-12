@@ -22,7 +22,7 @@ from scam_agent.guardrails.output import defang
 from scam_agent.models import K_FAST_PATH, K_FINAL, K_REPORT_FIELDS, LEVEL_LABELS, Level, ReportFields
 from scam_agent.tools.registry import retrieval_guard_callback, tools_for
 
-# Ruling R4：fallback 本身要能通過 ReportFields 驗證；Task 13 的 finalizer 看到這個 title 視同沒有報告。
+# fallback 本身要能通過 ReportFields 驗證；finalizer 看到這個 title 視同沒有報告。
 REPORT_FALLBACK = {
     "emoji": "",
     "title": LLM_INVALID,

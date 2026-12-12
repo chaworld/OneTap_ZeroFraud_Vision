@@ -40,8 +40,7 @@ firewall_render() {
   fi
 
   # 注意 log 和封鎖要拆成兩條規則。
-  # 舊版寫成一條：counter log ... limit rate 5/second reject
-  # limit 是「比對條件」，超過速率時整條規則停止比對，reject 不會執行，
+  # 若寫成一條（counter log ... limit rate 5/second reject），limit 是「比對條件」，超過速率時整條規則停止比對，reject 不會執行，
   # 封包就繼續往下走到放行規則 —— 也就是每秒超過 5 個封包時，被封鎖的流量會漏出去。
   # 現在 limit 只用來限制 log 的數量，封鎖規則本身不帶 limit。
   if [[ "${BLOCK_ENCRYPTED_DNS}" == "yes" ]]; then
@@ -245,7 +244,7 @@ ufw_add_rules() {
 
 # 只刪除自己加過的規則
 #   1. 依 UFW_APPLIED 的紀錄逐條刪除
-#   2. 再掃一次，刪掉所有帶本專案註解的規則（防止紀錄遺漏，例如舊版留下的）
+#   2. 再掃一次，刪掉所有帶本專案註解的規則（防止紀錄遺漏）
 ufw_remove_rules() {
   command -v ufw >/dev/null 2>&1 || return 0
   local spec

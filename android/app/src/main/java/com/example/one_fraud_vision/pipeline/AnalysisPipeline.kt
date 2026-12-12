@@ -69,13 +69,13 @@ data class AnalysisOutcome(
     /** 送雲端用的請求內容:有上雲時是實際送出的請求;可再確認的地端結案報告是可重送的請求;其餘為 null。 */
     val cloudContext: EscalationContext? = null,
     /**
-     * true = 可以請雲端再確認([AnalysisPipeline.recheck]):high 話術規則在手機端攔截結案的報告(對齊 iOS retryContext),
+     * true = 可以請雲端再確認([AnalysisPipeline.recheck]):high 話術規則在手機端攔截結案的報告,
      * 以及強注入在手機端結案的報告。
      */
     val canRecheck: Boolean = false,
     /** 雲端成功回應時的 report.id(回報誤判用);沒有上雲或雲端失敗時為 null。 */
     val cloudReportId: String? = null,
-    /** false = 不存歷史(圖中沒有文字又無法先模糊人臉,對齊 iOS historyKey 為 nil)。 */
+    /** false = 不存歷史(圖中沒有文字又無法先模糊人臉)。 */
     val saveToHistory: Boolean = true,
     /** [AnalysisPipeline.recheck] 失敗時的白話原因(原結果不變);其餘為 null。 */
     val recheckFailure: String? = null,
@@ -97,7 +97,6 @@ interface OcrEngine {
 
 /**
  * OCR 平均信心低於這個值,且文字全來自圖片時,最終結果若為「低」改判「無法判定」。
- * 初值,待資料校準。
  */
 const val OCR_LOW_CONFIDENCE = 0.5f
 
@@ -137,7 +136,7 @@ class AnalysisPipeline(
     private val faceRedactor: FaceRedaction? = null,
     /** [recheck] 成功後存新結果用;null = 不存。[run] 不使用(由呼叫端決定要不要存)。 */
     private val history: HistoryWriter? = null,
-    /** false = 「不呼叫雲端」模式(Debug 跑分用):需要上雲時一律當作雲端失敗,不送任何請求。 */
+    /** false = 「不呼叫雲端」模式:需要上雲時一律當作雲端失敗,不送任何請求。 */
     private val cloudEnabled: Boolean = true
 ) {
     suspend fun run(
@@ -268,7 +267,7 @@ class AnalysisPipeline(
         val lookalike = LookalikeDomain.check(urls)
         val lookalikeReasons = lookalike.hits.take(MAX_LOOKALIKE_REASONS).map { it.summary }
         logger.log("仿冒網域 ${lookalike.hits.size} 筆 嚴重度=${lookalike.severity ?: "-"} ${lookalike.hits.map { "${it.kind}:${it.host}" }}")
-        // 話術規則比對遮蔽後的文字(對齊 iOS matchScamPatterns(masked));log 只記規則 id 與嚴重度,不記命中片段
+        // 話術規則比對遮蔽後的文字;log 只記規則 id 與嚴重度,不記命中片段
         val scamHits = ScamPatternMatcher.match(masked.maskedText)
         val scamHighHits = scamHits.filter { it.severity == ScamRuleSeverity.HIGH }
         val scamPatternReasons = scamHits.map { RiskAggregator.scamPatternReason(it) }.distinct()
@@ -410,7 +409,7 @@ class AnalysisPipeline(
                 trigger = EscalationTrigger.SLM_ABNORMAL
             } else {
                 // 地端最終等級為中或高(這條路徑沒有注入,冒名下限最高到中,所以高必然來自模型)→ 送雲端複判;
-                // 判低時只有「沒有網址、也沒有話術命中」才在地端結案(對齊 iOS:沒有白名單,有網址一律上雲;
+                // 判低時只有「沒有網址、也沒有話術命中」才在地端結案(有網址一律上雲;
                 // 仿冒網域必有網址,所以一定上雲);沒有網址的純文字判低照舊在地端結案
                 val decided = RiskAggregator.decide(hits, injection, judged, impersonation)
                 local = decided
@@ -490,7 +489,7 @@ class AnalysisPipeline(
     }
 
     /**
-     * 請雲端再確認(對照 iOS MainViewModel.recheckWithCloud):用 [original] 保存的請求重送雲端。
+     * 請雲端再確認:用 [original] 保存的請求重送雲端。
      * 送出前先查本地黑名單(165 或雲端網域命中就不打雲端,直接攔截);雲端成功時依合併規則產生新結果
      * (雲端判決就是最終決定),
      * 寫入雲端回傳的詐騙網域、存進歷史;失敗時回傳原結果並在 [AnalysisOutcome.recheckFailure] 附白話原因。
@@ -556,21 +555,6 @@ class AnalysisPipeline(
             }
         }
         return updated
-    }
-
-    /**
-     * 模型單獨分類(對照 iOS classifyRisk,給 Debug 跑分用):只做遮蔽與規則提示詞判斷,不查黑名單、不上雲、不存歷史。
-     */
-    suspend fun classifyRisk(text: String, source: InputSource = InputSource.MANUAL_TEXT): ModelRisk {
-        require(text.isNotBlank()) { "沒有可分類的文字" }
-        val notes = ArrayList<String>()
-        if (!awaitModel(notes)) return ModelRisk(null, null, notes.firstOrNull() ?: "模型未就緒")
-        val urls = UrlExtractor.extract(text)
-        val masked = PiiMasker.mask(text).maskedText
-        val result = judge(
-            masked, source, urls, InjectionDetector.detect(text), false, ImpersonationDetector.detect(text, urls)
-        )
-        return ModelRisk(result.level, result.raw, result.failureNote ?: result.failure)
     }
 
     private class Judgement(val level: RiskLevel?, val raw: String?, val failure: String?, val failureNote: String?)
@@ -650,7 +634,7 @@ class AnalysisPipeline(
         }
     }
 
-    /** 雲端回報的詐騙網域寫進本機黑名單;結果為「無法判定」時不寫(對齊 iOS shouldRecordBlockedHosts)。 */
+    /** 雲端回報的詐騙網域寫進本機黑名單;結果為「無法判定」時不寫。 */
     private suspend fun recordBlockedHosts(report: CloudReport, finalLevel: RiskLevel) {
         if (report.blockedHosts.isEmpty() || finalLevel == RiskLevel.UNDETERMINED) return
         try {

@@ -6,7 +6,7 @@ import com.example.one_fraud_vision.core.RiskLevel
 data class RuleHit(val id: String, val category: String, val severity: String)
 
 /**
- * 送給雲端的內容(欄位與 iOS 的 EscalationContext 一致,JSON 為 camelCase)。隱私規則:[maskedText] 一定是 PiiMasker 遮蔽後的文字、
+ * 送給雲端的內容(JSON 為 camelCase)。隱私規則:[maskedText] 一定是 PiiMasker 遮蔽後的文字、
  * [urls] 從遮蔽後文字抽出;[imageBase64] 只在呼叫端確定圖中沒有可遮蔽的文字、且人臉已處理時才帶,其餘情況為 null。
  * [schemaVersion]、[appVersion] 是請求格式資訊;其餘是手機端的提示([ruleHits]、[localRisk]、[injectionDetected] 等),未經後端驗證。
  * [localRisk] 是 low/medium/high,手機端沒有 SLM 結果時為 null。[source] 是輸入來源、[injectionStrength] 是注入強弱,字串值由呼叫端決定。

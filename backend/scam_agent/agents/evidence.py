@@ -1,8 +1,7 @@
 """evidence：網址偵察與威脅情資的「查詢」由程式直接執行（不經 LLM）。
 
-原本是兩個 LlmAgent，要等模型「決定呼叫工具」才會查；模型額度用完（429）時一個工具都不會執行，
-判定只能落到「新或未知」。現在對每個待分析網址固定執行全部查詢，結果照舊寫進證據帳本（ev:*），
-規則地板因此在任何 LLM 失敗時仍算得出來。查完之後的「判讀」交給 agents/analysis.py 的兩個分析 Agent。
+對每個待分析網址固定執行全部查詢，結果寫進證據帳本（ev:*）；不必等模型決定呼叫工具，
+所以模型額度用完（429）或任何 LLM 失敗時，規則地板仍算得出來。查完之後的「判讀」交給 agents/analysis.py 的兩個分析 Agent。
 
 - 偵察（量測列記在 recon_evidence 名下）：resolve_url、whois_lookup、fetch_page_summary
 - 情資（量測列記在 intel_evidence 名下）：check_165、check_web_risk、check_virustotal、check_blacklist

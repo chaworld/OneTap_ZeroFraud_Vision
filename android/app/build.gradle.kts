@@ -1,6 +1,5 @@
 plugins {
     alias(libs.plugins.android.application)
-    // AGP 9 內建 Kotlin 編譯,不再套 org.jetbrains.kotlin.android
     alias(libs.plugins.kotlin.compose)
     // AppFunctions 的 compiler 以 KSP 產生 AppFunctionService 與 schema XML
     alias(libs.plugins.ksp)
@@ -31,8 +30,6 @@ android {
         targetSdk = 36
         versionCode = 1
         versionName = "1.0"
-
-        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 
         ndk {
             abiFilters += "arm64-v8a"
@@ -87,13 +84,6 @@ dependencies {
     implementation(libs.compose.foundation)
     implementation(libs.compose.material3)
     implementation(libs.activity.compose)
-    testImplementation(libs.junit)
-    testImplementation(libs.gson)
-    androidTestImplementation(libs.ext.junit)
-    androidTestImplementation(libs.espresso.core)
-    androidTestImplementation("androidx.test:runner:1.7.0")
-    androidTestImplementation("androidx.test:rules:1.7.0")
-    androidTestImplementation("androidx.test:core:1.7.0")
 
     // ViewModel
     implementation("androidx.lifecycle:lifecycle-viewmodel:2.8.1")
@@ -126,5 +116,4 @@ dependencies {
     // AppFunctions:讓 Gemini 等系統助理以語音呼叫「分析螢幕」(Android 16+ 才生效)
     implementation(libs.appfunctions)
     ksp(libs.appfunctions.compiler)
-    testImplementation(libs.appfunctions.testing)
 }

@@ -1,4 +1,4 @@
-"""Evidence-based policy deciding which hosts may be blacklisted (spec section 7)."""
+"""Evidence-based policy deciding which hosts may be blacklisted."""
 from __future__ import annotations
 
 from scam_agent.models import HopEvidence, Level, UrlEvidence

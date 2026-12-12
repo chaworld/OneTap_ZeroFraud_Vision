@@ -3,12 +3,7 @@
 !.env.example
 .venv
 data/
-tests/
 .git
 __pycache__
 *.pyc
-eval/results/
-.pytest_cache
 .adk
-.superpowers
-docs/

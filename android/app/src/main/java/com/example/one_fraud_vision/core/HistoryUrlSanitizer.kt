@@ -1,6 +1,6 @@
 package com.example.one_fraud_vision.core
 
-/** 歷史紀錄 originalURL 的隱私處理(移植自 iOS HistoryURLSanitizer)。 */
+/** 歷史紀錄 originalURL 的隱私處理。 */
 object HistoryUrlSanitizer {
     /** 去掉 query、fragment 與網址裡的帳密;不是網址的標籤原樣回傳。 */
     fun sanitized(raw: String): String {

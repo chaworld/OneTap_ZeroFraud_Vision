@@ -85,7 +85,7 @@ def make_model(name: str) -> str | BaseLlm:
 
 
 def default_model_factory(settings: Settings) -> ModelFactory:
-    """依 role 取 settings.model_<role>，再由 make_model 轉成 ADK 模型（spec §5.3）。"""
+    """依 role 取 settings.model_<role>，再由 make_model 轉成 ADK 模型。"""
 
     def factory(role: str) -> str | BaseLlm:
         if role not in ROLES:
@@ -134,7 +134,7 @@ def _strip_fence(text: str) -> str:
 def coerce_json(schema: type[BaseModel], fallback: dict) -> Callable:
     """產生 after-model callback：最終回應不是合法的 schema JSON 時，換成 fallback。
 
-    fallback 在建構時就先驗證（Ruling R4）——fallback 本身不合法會讓 ADK 的 output_schema
+    fallback 在建構時就先驗證——fallback 本身不合法會讓 ADK 的 output_schema
     驗證拋例外，等於沒有保護。
     """
     try:
@@ -265,7 +265,7 @@ def task_only_contents(prompt: str) -> Callable:
 
     include_contents="none" 的 Agent 仍會看到「上一個其他 Agent 的發言」（ADK 轉成 role=user 的
     「For context: [agent] said …」），以及使用者原始訊息。決策／報告 Agent 的輸入只該是系統指示裡
-    的證據摘要（spec §5.2：Agent 之間只交換結構化結果），所以把這些純文字的 user 內容換成固定提示。
+    的證據摘要（Agent 之間只交換結構化結果），所以把這些純文字的 user 內容換成固定提示。
     function_response 與 model 的 function_call 回合保留，否則工具迴圈會失去歷史。
     """
 

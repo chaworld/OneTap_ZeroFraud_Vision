@@ -35,12 +35,11 @@ SOURCE_MOI_176455 = "moi_176455"
 SOURCE_MODA_165027 = "moda_165027"
 
 # 政府資料開放平臺 nid=160055「165反詐騙諮詢專線_假投資(博弈)網站」的內政部 CSV。
-# 舊的 quality.data.gov.tw/dq_download_json.php 端點已改回「此資料資源尚未檢測過」HTML。
 DATASET_URL = (
     "https://opdadm.moi.gov.tw/api/v1/no-auth/resource/api/dataset/"
     "033197D4-70F4-45EB-9FB8-6D83532B999A/resource/A00B1802-6A4A-42B4-B842-B66A2D937DAE/download"
 )
-# data.gov.tw 官方中繼資料的 resourceDownloadUrl（2026-10 取得）；資料集 API 解析失敗時退回這裡
+# data.gov.tw 官方中繼資料的 resourceDownloadUrl；資料集 API 解析失敗時退回這裡
 DATASET_URL_176455 = (
     "https://opdadm.moi.gov.tw/api/v1/no-auth/resource/api/dataset/"
     "29E8E643-88ED-4952-B21E-BD42A3B7108C/resource/E2DD99C7-DFE8-4504-8A28-B0779D6FB5E3/download"

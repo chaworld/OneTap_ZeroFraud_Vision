@@ -8,7 +8,7 @@ import java.util.UUID
 
 /**
  * 這支手機的 VPN 身分:裝置 ID 與 Curve25519 金鑰對都在手機上產生,私鑰只存加密儲存區([store]),
- * 不寫進程式或設定檔;後端只拿到公鑰。對應 iOS 的 VPNIdentity(Keychain)。
+ * 不寫進程式或設定檔;後端只拿到公鑰。
  */
 class VpnIdentity(private val store: SettingsStore) {
     data class Keys(val privateKey: String, val publicKey: String)

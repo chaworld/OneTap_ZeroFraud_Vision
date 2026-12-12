@@ -72,7 +72,7 @@ private fun reasonKindIcon(kind: ReasonIconKind): Int = when (kind) {
 }
 
 /**
- * 結果頁,順序固定(STYLE_GUIDE §10):返回與分享、等級銘板、量尺、結論、(可疑才有的)提醒框、
+ * 結果頁,順序固定:返回與分享、等級銘板、量尺、結論、(可疑才有的)提醒框、
  * 為什麼、怎麼做、這次檢查的內容。
  * 底部固定動作列依等級排主次。[shownAtMillis] 是沒有紀錄時間(剛分析完)時顯示的時間。
  */

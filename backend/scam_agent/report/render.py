@@ -1,7 +1,7 @@
-"""報告組裝：固定文案（fast path／LLM 失敗）、Markdown（adk web 顯示）與 HTML（App 使用，spec §4.2）。
+"""報告組裝：固定文案（fast path／LLM 失敗）、Markdown（adk web 顯示）與 HTML（App 使用）。
 
 LLM 只產出 ReportFields 的內容；段落結構一律由這裡決定。程式自己產生的網址／網域一律去活化；
-LLM 寫的欄位由輸出護欄（guard_report）負責去活化——護欄關閉是實驗條件，這裡不越俎代庖。
+LLM 寫的欄位由輸出護欄（guard_report）負責去活化。
 HTML 的每個欄位都 html.escape，不論護欄開關。
 """
 from __future__ import annotations

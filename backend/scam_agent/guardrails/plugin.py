@@ -1,4 +1,4 @@
-"""雲端輸入護欄：在使用者訊息進入 session 之前遮蔽個資（spec §6）。
+"""雲端輸入護欄：在使用者訊息進入 session 之前遮蔽個資。
 
 intake 是 BaseAgent，執行時訊息已寫入 session，無法再改；所以遮蔽必須放在
 Plugin 的 on_user_message_callback，session 歷史、dev UI 與所有下游 LLM

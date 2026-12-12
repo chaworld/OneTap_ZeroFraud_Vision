@@ -31,7 +31,7 @@ import com.example.one_fraud_vision.ui.design.yzTag
 import com.example.one_fraud_vision.ui.design.yzTagsAsResourceId
 
 /**
- * 「VPN 防護」一節(對應 iOS VPNProtectionSection):說明、狀態表、開關鈕、移除鈕(先確認)。
+ * 「VPN 防護」一節:說明、狀態表、開關鈕、移除鈕(先確認)。
  * [onToggle] 由外殼處理(開啟時要先取得系統的 VPN 授權)。
  */
 @Composable
@@ -96,7 +96,7 @@ internal fun VpnContent(vpn: VpnState, onToggle: () -> Unit, onRemove: () -> Uni
     }
 }
 
-/** VPN 防護的文字(與 iOS 一致),純邏輯。 */
+/** VPN 防護的文字,純邏輯。 */
 object VpnText {
     const val DESCRIPTION =
         "連上防護伺服器後，所有網路流量會經過防詐過濾。第一次開啟時，手機會要求允許建立 VPN。開啟 VPN 防護會關閉主動防禦。"

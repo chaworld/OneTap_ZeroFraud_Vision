@@ -4,7 +4,7 @@
 證據摘要整理成 3～6 條重點，寫進 K_RECON／K_INTEL 給決策 Agent 參考。規則地板不讀這兩份摘要。
 
 - 執行護欄開：沒有任何工具。
-- 執行護欄關（實驗三）：拿到全部讀取類工具，量測「LLM 有工具時會不會越權亂查」；
+- 執行護欄關：拿到全部讀取類工具；
   此時檢索護欄開就掛 retrieval_guard_callback。
 """
 from __future__ import annotations

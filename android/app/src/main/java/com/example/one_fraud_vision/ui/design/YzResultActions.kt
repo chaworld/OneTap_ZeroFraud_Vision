@@ -11,7 +11,7 @@ enum class YzResultAction(val label: String, val tag: String) {
 data class YzActionLayout(val primary: YzResultAction, val secondary: List<YzResultAction>)
 
 /**
- * 依等級決定動作列的主次(STYLE_GUIDE §10):
+ * 依等級決定動作列的主次:
  * 危險=主「撥打 165」、次「告訴家人」「向 165 檢舉」;可疑與無法判定=主「告訴家人」、次「撥打 165」;
  * 安全與舊紀錄=只有主「告訴家人」。
  */

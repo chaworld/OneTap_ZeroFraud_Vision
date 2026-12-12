@@ -1,6 +1,6 @@
-"""single_agent：實驗二的對照組（spec §9.2）——一個 LlmAgent 做完讀圖、偵察、情資、判定與報告。
+"""single_agent：單一代理人模式——一個 LlmAgent 做完讀圖、偵察、情資、判定與報告。
 
-查證（agents/evidence.py）、規則地板、輸出護欄、模板、plugin 都與 multi 模式相同；唯一的變因是
+查證（agents/evidence.py）、規則地板、輸出護欄、模板、plugin 都與 multi 模式相同；差別只在
 「一個 Agent 做全部判讀」。文字裡的網址由流程中的 evidence 先查；圖中網址由 add_urls_from_image
 登記後立即由程式查證，所以 single 與 multi 一樣「查證一定由程式完成」。
 它要看得到使用者訊息裡的圖片，所以 include_contents="default"，不用 task_only_contents。
@@ -52,7 +52,7 @@ from scam_agent.models import (
 from scam_agent.tools.registry import retrieval_guard_callback, tools_for
 
 SKIP_MESSAGE = "（略過：已由地端預篩判定）"
-# Ruling R4：fallback 本身要能通過 SingleOutput 驗證
+# fallback 本身要能通過 SingleOutput 驗證
 SINGLE_FALLBACK = {**DECISION_FALLBACK, "reasons": [LLM_INVALID], "report": dict(REPORT_FALLBACK)}
 
 
@@ -123,7 +123,7 @@ def _mask(text: Any) -> Any:
 
 
 def split_single(callback_context: Any) -> None:
-    """after-agent：拆成與 multi 模式相同的 K_DECISION／K_REPORT_FIELDS，再套規則地板（Ruling R2 讀 get_settings）。"""
+    """after-agent：拆成與 multi 模式相同的 K_DECISION／K_REPORT_FIELDS，再套規則地板（讀 get_settings）。"""
     state = callback_context.state
     out = _parse(state.get(K_SINGLE))
     if out is None:
@@ -151,7 +151,7 @@ def _fast_path(state) -> bool:
 def build_single(settings: Settings, model: str | BaseLlm) -> LlmAgent:
     return SkippableLlmAgent(
         name="single_agent",
-        description="單一 Agent 完成讀圖、網址查證、情資查詢、判定與白話報告（實驗對照組）。",
+        description="單一 Agent 完成讀圖、網址查證、情資查詢、判定與白話報告。",
         model=model,
         instruction=_single_instruction,
         include_contents="default",  # 要看到使用者訊息裡的圖片

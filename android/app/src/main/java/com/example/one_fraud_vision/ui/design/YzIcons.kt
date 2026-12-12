@@ -12,7 +12,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.example.one_fraud_vision.R
 
-/** 設計包 24×24 線條圖示(res/drawable/yz_ui_*.xml),給 [YzIcon] 使用。 */
+/** 24×24 線條圖示(res/drawable/yz_ui_*.xml),給 [YzIcon] 使用。 */
 object YzIcons {
     val Photo = R.drawable.yz_ui_photo
     val QrCode = R.drawable.yz_ui_qr_code
@@ -47,7 +47,7 @@ object YzIcons {
 }
 
 /**
- * 線條圖示:以 [tint] 單色上色。圖示尺寸固定,不隨字型縮放(STYLE_GUIDE §15)。
+ * 線條圖示:以 [tint] 單色上色。圖示尺寸固定,不隨字型縮放。
  * 裝飾用圖示 [contentDescription] 留 null,朗讀時會被略過。
  */
 @Composable

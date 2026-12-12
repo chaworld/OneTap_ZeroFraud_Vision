@@ -8,7 +8,7 @@ import com.google.gson.JsonParseException
 import java.io.IOException
 import java.net.SocketTimeoutException
 
-/** 後端 /v1/vpn/register 回的隧道設定(欄位與 iOS VPNConfig 相同)。 */
+/** 後端 /v1/vpn/register 回的隧道設定。 */
 data class VpnConfig(
     val address: String,
     val serverPublicKey: String,
@@ -19,7 +19,7 @@ data class VpnConfig(
     val persistentKeepalive: Int,
 )
 
-/** 註冊或取消註冊失敗的原因;[message] 可直接顯示給使用者(文字與 iOS 版一致)。 */
+/** 註冊或取消註冊失敗的原因;[message] 可直接顯示給使用者。 */
 sealed class VpnEnrollError(override val message: String) : Exception(message) {
     object NotConfigured : VpnEnrollError("尚未設定分析服務")
     object Unauthorized : VpnEnrollError("分析服務沒有接受這支 App 的授權")
@@ -35,7 +35,7 @@ sealed class VpnEnrollError(override val message: String) : Exception(message) {
 
 /**
  * VPN 裝置註冊:POST {base}/v1/vpn/register、/v1/vpn/unregister,body {deviceId, publicKey}。
- * 沿用 [BackendConfig] 的網址與金鑰(與 iOS VPNEnrollService 相同協定)。會阻塞,請在 IO 執行緒呼叫。
+ * 沿用 [BackendConfig] 的網址與金鑰。會阻塞,請在 IO 執行緒呼叫。
  */
 class VpnEnrollService(
     private val config: BackendConfig,
@@ -96,7 +96,7 @@ class VpnEnrollService(
     }
 }
 
-/** 組 wg-quick 格式設定(與 iOS wgQuickConfig 相同),交給 WireGuard 的 Config.parse。 */
+/** 組 wg-quick 格式設定,交給 WireGuard 的 Config.parse。 */
 fun wgQuickConfig(privateKey: String, config: VpnConfig): String = buildString {
     appendLine("[Interface]")
     appendLine("PrivateKey = $privateKey")

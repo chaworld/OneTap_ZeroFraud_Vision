@@ -2,7 +2,7 @@ package com.example.one_fraud_vision.core
 
 enum class QrPayloadKind { URL, BARE_DOMAIN, WIFI, TEL, SMS, MAILTO, PAYMENT, TEXT }
 
-/** QR Code 內容分類(移植自 iOS QRPayload)。[raw] 是去頭尾空白後的原文。 */
+/** QR Code 內容分類。[raw] 是去頭尾空白後的原文。 */
 data class QrPayload(val kind: QrPayloadKind, val raw: String) {
 
     /** 只有網址與裸網域走網址檢查 */

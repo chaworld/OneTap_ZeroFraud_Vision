@@ -97,8 +97,8 @@ class ScreenReaderService : AccessibilityService() {
     }
 
     /**
-     * Gemini 浮層不顯示使用者說的話(實機確認),只顯示回答,所以掃整個助理視窗找
-     * 「圍繞螢幕分析的回答」([GeminiReplyTrigger]);若日後版本會顯示使用者的話,[TriggerPhrase] 也接得住。
+     * Gemini 浮層不顯示使用者說的話,只顯示回答,所以掃整個助理視窗找
+     * 「圍繞螢幕分析的回答」([GeminiReplyTrigger]);若浮層顯示使用者的話,由 [TriggerPhrase] 判斷。
      * 助理出現當下就已存在的文字不算(由 [AssistantTriggerGate] 記基準),避免舊回答誤觸發。
      */
     private fun matchingTexts(event: AccessibilityEvent): Set<String> {
@@ -137,8 +137,7 @@ class ScreenReaderService : AccessibilityService() {
 
     /**
      * 助理浮在上面時,底下的 App 視窗可能仍在 windows 清單裡(需要 flagRetrieveInteractiveWindows)。
-     * 實機(Pixel 11 / Android 17)Gemini 浮層時清單只有 systemui 與 Gemini,讀不到底下 App,
-     * 實際靠的是快照([ScreenSnapshotStore.forPackage]);這裡留給會列出底下視窗的機型。
+     * 清單裡沒有底下 App 時改用快照([ScreenSnapshotStore.forPackage])。
      */
     private sealed interface Underlying {
         data class Text(val text: String) : Underlying
@@ -219,7 +218,7 @@ class ScreenReaderService : AccessibilityService() {
         /** 返回鍵先關掉助理,再開一指視界;太早開可能被同一個返回鍵關掉。使用者要求 0.05 秒。 */
         private const val LAUNCH_DELAY_MS = 50L
         private const val COLLECT_NODE_LIMIT = 1500
-        /** 助理浮層節點不多(實機約數十個),上限只防異常大的樹 */
+        /** 助理浮層節點不多,上限只防異常大的樹 */
         private const val TRIGGER_SCAN_LIMIT = 400
 
         /** 服務是否已連上;捷徑 Activity 用來判斷要不要引導使用者去開無障礙設定。 */

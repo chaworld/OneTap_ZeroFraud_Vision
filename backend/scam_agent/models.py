@@ -69,7 +69,7 @@ class HopEvidence(BaseModel):
     blacklist: Literal["match", "no_match", "skipped"] = "no_match"
     domain_age_days: int | None = None
     injection_suspected: bool = False
-    # crt.sh 憑證透明度：輔助訊號。查詢失敗（預設值）不代表任何事，規則引擎絕不因它變成 unknown（spec §5.4 輔助訊號）
+    # crt.sh 憑證透明度：輔助訊號。查詢失敗（預設值）不代表任何事，規則引擎絕不因它變成 unknown
     cert_status: Literal["ok", "failed", "too_many", "skipped"] = "failed"
     cert_age_days: int | None = None  # 最早憑證 not_before 距今天數；too_many／failed 為 None
     first_cert_date: str | None = None  # ISO 日期

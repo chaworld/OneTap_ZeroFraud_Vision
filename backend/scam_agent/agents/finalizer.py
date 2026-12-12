@@ -1,4 +1,4 @@
-"""finalizer：純程式的最後一步（無 LLM）。spec §4.2、§5.1 第 6 步、§7。
+"""finalizer：純程式的最後一步（無 LLM）。
 
 彙整最終判定與報告欄位 → 輸出護欄 → 黑名單回寫（唯一的寫入者）→ 組 AnalysisResult、
 Markdown／HTML 報告 → 寫入 analyses 表 → 以 Markdown 作為使用者在 adk web 看到的最後一則訊息。
@@ -161,7 +161,7 @@ def _intake_recorded(u: UrlEvidence, host: str) -> bool:
 def write_blacklist(
     urls: list[UrlEvidence], verdict: Level, brands: list[str], analysis_id: str, fast_path: bool, settings: Settings
 ) -> list[str]:
-    """依 §7 條件寫入；回傳已在黑名單中生效（新寫入或更新命中）的 host。
+    """依條件寫入；回傳已在黑名單中生效（新寫入或更新命中）的 host。
 
     來源含 165 或 Web Risk → active，有效期限 SCAM_BLACKLIST_TTL_DAYS 天；其他來源組合 → pending（待人工核准，
     不會命中、不算生效，也不會回傳）。evidence 只放去敏摘要：判定、來源名稱、analysis_id、去活化的最終網址。

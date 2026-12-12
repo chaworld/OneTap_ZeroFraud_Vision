@@ -38,7 +38,7 @@ private val YiZhiMaterialShapes = Shapes(
 )
 
 /**
- * 一指視界主題:套用黑白說明書色彩、Noto Sans TC 字級與圓角,預設跟隨系統明暗。
+ * 一指視界主題:套用黑白色彩、Noto Sans TC 字級與圓角,預設跟隨系統明暗。
  * 畫面最外層包一次即可,元件從 [YiZhiTheme.colors] 取色。
  */
 @Composable

@@ -1,7 +1,7 @@
 package com.example.one_fraud_vision.core
 
 /**
- * 仿冒網域偵測(移植自 iOS LookalikeDomain)。全部在裝置端比對,不使用網路。
+ * 仿冒網域偵測。全部在裝置端比對,不使用網路。
  * punycode / mixedScript / govImpersonation / similar / embedded 為 HIGH;brandName / brandInLabel 為 MEDIUM。
  * 官方網域本身與其子網域一律不報。
  */
@@ -234,7 +234,7 @@ object LookalikeDomain {
         else -> 7
     }
 
-    // MARK: - host 正規化(對齊 iOS Scam165CSV.normalizeHost)
+    // host 正規化
 
     private const val EDGE_NOISE = "?？;；,，、.。\"'“”‘’「」『』　\u200b\u200c\u200d\u2060\ufeff"
 

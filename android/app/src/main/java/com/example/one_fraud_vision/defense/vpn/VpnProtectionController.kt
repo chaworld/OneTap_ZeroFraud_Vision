@@ -20,7 +20,7 @@ import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 
-/** VPN 防護的狀態(對應 iOS VPNProtectionManager.State)。 */
+/** VPN 防護的狀態。 */
 sealed interface VpnState {
     data object NotConfigured : VpnState
     data object Disconnected : VpnState
@@ -32,7 +32,7 @@ sealed interface VpnState {
 }
 
 /**
- * VPN 防護(WireGuard):整支手機的流量經自架伺服器的防詐過濾。流程與 iOS 相同:
+ * VPN 防護(WireGuard):整支手機的流量經自架伺服器的防詐過濾。流程:
  * 手機產生金鑰對 → 後端 /v1/vpn/register 取得隧道設定 → 組 wg-quick 設定存加密儲存區 → GoBackend 建隧道。
  * 與主動防禦(本機 DNS VPN)互斥:Android 同時只能有一個 VPN,開 VPN 防護前會先關主動防禦。
  * 呼叫前要先取得系統 VPN 授權(VpnService.prepare),與主動防禦共用同一個授權。
@@ -124,7 +124,7 @@ object VpnProtectionController {
         }
     }
 
-    /** 移除:先通知後端取消註冊(失敗就不動手機上的設定,與 iOS 相同),再關隧道、刪設定。 */
+    /** 移除:先通知後端取消註冊(失敗就不動手機上的設定),再關隧道、刪設定。 */
     suspend fun remove(context: Context) = lock.withLock {
         val d = deps(context)
         if (d.store.get(KEY_TUNNEL_CONFIG) == null) {

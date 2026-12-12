@@ -1,4 +1,4 @@
-"""TelemetryPlugin：以 ADK Plugin 量測每次判讀（spec §9.1），不改任何 Agent 程式碼。
+"""TelemetryPlugin：以 ADK Plugin 量測每次判讀，不改任何 Agent 程式碼。
 
 事件先放在記憶體（以 invocation_id 分組），after_run 一次寫入 telemetry_events；
 analysis_id = invocation_id（與 intake 寫入 state 的 analysis_id 相同）。

@@ -23,7 +23,7 @@ fun interface Scam165Fetcher {
     fun fetch(request: Scam165Request, bodySink: File): Scam165Response
 }
 
-/** 三個來源的解析、合併、更新判斷與下載請求(對齊 iOS Scam165Sources)。純邏輯,不依賴 Android。 */
+/** 三個來源的解析、合併、更新判斷與下載請求。純邏輯,不依賴 Android。 */
 object Scam165Sources {
     /** 失敗後 1 小時內不再對該來源發請求。 */
     const val RETRY_COOLDOWN_MS = 60L * 60 * 1000

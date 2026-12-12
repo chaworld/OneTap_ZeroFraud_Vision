@@ -1,7 +1,7 @@
-"""run_case：不啟動 adk web，以程式跑一次完整判讀（spec §9.3）。
+"""run_case：不啟動 adk web，以程式跑一次完整判讀。
 
-第二階段的批次 runner 與 HTTP 服務都呼叫這個函式。每次呼叫都建一個新的 App 與 in-memory session；
-build_app 會切換行程內的生效設定（Ruling R2），所以不要在同一個行程內並行跑不同設定。
+HTTP 服務呼叫這個函式。每次呼叫都建一個新的 App 與 in-memory session；
+build_app 會切換行程內的生效設定，所以不要在同一個行程內並行跑不同設定。
 """
 from __future__ import annotations
 

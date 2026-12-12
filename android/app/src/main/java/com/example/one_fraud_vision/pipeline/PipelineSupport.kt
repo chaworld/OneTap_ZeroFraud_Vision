@@ -8,18 +8,17 @@ import com.example.one_fraud_vision.data.blacklist.BlacklistMatch
 import com.example.one_fraud_vision.data.blacklist.BlacklistOrigin
 import com.example.one_fraud_vision.data.blacklist.Scam165Source
 
-/** 一次分析最多處理幾張圖(分享、相簿、管線共用;對齊 iOS SharedInbox.maxImages)。 */
+/** 一次分析最多處理幾張圖(分享、相簿、管線共用)。 */
 const val MAX_ANALYSIS_IMAGES = 5
 
-/** 多張截圖的文字之間的分隔線(對齊 iOS MainViewModel.imageTextSeparator)。 */
+/** 多張截圖的文字之間的分隔線。 */
 const val IMAGE_TEXT_SEPARATOR = "\n\n――――――――\n\n"
 
 interface QrDecoder { suspend fun decode(imagePath: String): List<String> }
 interface ImageBytesProvider { suspend fun jpegForModel(imagePath: String): ByteArray }
 
 /**
- * 黑名單查詢。[match] 是既有簽章;[matchSourced] 多帶命中來源(預設把所有命中當成 165 假投資名單,
- * 與 iOS 沒有來源資訊時的處理相同);[recordBlockedHosts] 寫入雲端回傳的詐騙網域(預設不寫)。
+ * 黑名單查詢。[match] 只回命中網域;[matchSourced] 多帶命中來源(預設把所有命中當成 165 假投資名單);[recordBlockedHosts] 寫入雲端回傳的詐騙網域(預設不寫)。
  * 正式版用 [RepositoryBlacklistLookup] 包 [BlacklistRepository]。
  */
 interface BlacklistLookup {
@@ -51,13 +50,7 @@ fun interface HistoryWriter {
     suspend fun save(outcome: AnalysisOutcome): Long
 }
 
-/**
- * 模型單獨分類的結果(對照 iOS classifyRisk)。[level] 只會是 低/中/高,模型未就緒、逾時或輸出不合格時為 null,
- * 原因在 [failure];[raw] 是模型原始輸出(有呼叫成功才有)。
- */
-data class ModelRisk(val level: RiskLevel?, val raw: String?, val failure: String?)
-
-/** 黑名單命中的理由文字,依來源區分(對齊 iOS Scam165Sources.reasonText 與 makeBlockedReport)。 */
+/** 黑名單命中的理由文字,依來源區分。 */
 object BlacklistReasons {
     /** 仿冒對象最多顯示的字數(含刪節號) */
     const val MAX_IMPERSONATED_NAME_LENGTH = 30

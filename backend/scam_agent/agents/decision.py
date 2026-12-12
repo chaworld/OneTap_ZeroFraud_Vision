@@ -1,4 +1,4 @@
-"""decision_agent：LLM 依證據摘要給出結構化判定，after-agent 再套規則引擎地板（spec §5.4）。
+"""decision_agent：LLM 依證據摘要給出結構化判定，after-agent 再套規則引擎地板。
 
 地板是決策層的護欄：LLM 被注入時最多只能「誤報」，不能把已知詐騙判成安全。
 """
@@ -79,7 +79,7 @@ def _candidates(state: Mapping) -> list[str]:
 
 
 def compute_floor(state: Mapping, settings: Settings) -> tuple[Level | None, list[UrlEvidence]]:
-    """規則地板＝所有已分析網址中最嚴重的等級（§5.1.1）；沒有網址時為 None。
+    """規則地板＝所有已分析網址中最嚴重的等級；沒有網址時為 None。
 
     只讀證據帳本，不讀任何 LLM 的敘述。settings 保留給呼叫端一致的介面（地板開關由 finalize 處理）。
     待分析的網址全部來自截圖（沒有一個出現在使用者文字裡）時，截圖可能放的是誘餌網址：最多 unknown。
@@ -405,7 +405,7 @@ def finalize_decision(state: MutableMapping, settings: Settings) -> None:
         verdict = Level.UNKNOWN
     unreadable = bool(state.get(K_IMAGE_UNREADABLE)) and not has_urls and not image_failed
     if unreadable and verdict == Level.CONTENT_ONLY:
-        # 圖讀不出內容時模型仍會輸出合法的空殼結果；「內容正常」不成立，只能是「無法確認」（spec §2 未知≠安全）
+        # 圖讀不出內容時模型仍會輸出合法的空殼結果；「內容正常」不成立，只能是「無法確認」（未知≠安全）
         verdict = Level.UNKNOWN
     label = LEVEL_LABELS[verdict]
     unreadable = unreadable and verdict == Level.UNKNOWN
@@ -443,7 +443,7 @@ def finalize_decision(state: MutableMapping, settings: Settings) -> None:
 
 
 def floor_callback(callback_context: Any) -> None:
-    """after-agent：套用規則地板（設定由 build_app 透過 set_active_settings 指定，Ruling R2），再記錄影子評估。"""
+    """after-agent：套用規則地板（設定由 build_app 透過 set_active_settings 指定），再記錄影子評估。"""
     finalize_decision(callback_context.state, get_settings())
     record_shadow(callback_context.state)
     return None

@@ -45,7 +45,7 @@ data class YzTypeSpec(
     )
 }
 
-/** STYLE_GUIDE §4 字級表的數值(24 列)。 */
+/** 字級表的數值(24 列)。 */
 object YiZhiTypeSpec {
     val question = YzTypeSpec("question", 50, 900, 0.02f, 1.12f)
     val pageTitle = YzTypeSpec("pageTitle", 40, 900, 0.02f, 1.15f)
@@ -72,7 +72,7 @@ object YiZhiTypeSpec {
     val scaleBadgeSafe = YzTypeSpec("scaleBadgeSafe", 17, 700, 0.08f, null)
     val tab = YzTypeSpec("tab", 17, 700, 0.0f, null)
 
-    /** 全部字級,順序同 STYLE_GUIDE §4。 */
+    /** 全部字級。 */
     val all: List<YzTypeSpec> = listOf(
         question, pageTitle, plateWord, plateWordSafe, verdict, goButton, primaryButton, sectionTitle,
         nameplate, noticeTitle, placeholder, back, bodyStrong, body, bodyBlack, secondaryButton,

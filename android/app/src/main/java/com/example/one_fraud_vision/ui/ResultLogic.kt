@@ -78,7 +78,7 @@ object ResultCopy {
         YzLevel.UNDETERMINED -> "為什麼無法判斷"
     }
 
-    /** 只有「可疑」、且不是名單命中時,才提醒「沒有查到紀錄,不代表安全」(STYLE_GUIDE §10);「無法判定」本身就在講資料不足,不再提醒。 */
+    /** 只有「可疑」、且不是名單命中時,才提醒「沒有查到紀錄,不代表安全」;「無法判定」本身就在講資料不足,不再提醒。 */
     fun showNoRecordNotice(level: YzLevel, decidedBy: DecisionSource?): Boolean =
         level == YzLevel.SUSPICIOUS && decidedBy != DecisionSource.BLACKLIST
 }

@@ -72,7 +72,7 @@ def is_unreadable(findings: ImageFindings) -> bool:
     """模型看不懂圖時仍會輸出格式合法的空殼 ImageFindings；這種輸出不能當成「看過、沒問題」。
 
     判定（沒有網址、也沒有詐騙話術為前提）：摘要的有效字元少於 8；
-    或摘要含「無法辨識」之類的詞，且扣掉這些詞之後的有效字元少於 12。寧可判成未知，也不要判成安全（spec §2）。
+    或摘要含「無法辨識」之類的詞，且扣掉這些詞之後的有效字元少於 12。寧可判成未知，也不要判成安全。
     """
     if findings.urls or findings.scam_tactics:
         return False
@@ -90,7 +90,7 @@ def _str_list(v: Any) -> list[str]:
 
 
 def _wrap_user_text(callback_context: Any, llm_request: LlmRequest) -> Optional[LlmResponse]:
-    """before-model：使用者文字一律包在資料界線內再交給 LLM（spec §6 輸入護欄）。
+    """before-model：使用者文字一律包在資料界線內再交給 LLM。
 
     只換掉 request 裡的 Content 物件，不動 session 事件本身。
     """
@@ -132,7 +132,7 @@ def _merge_findings(settings: Settings):
         )
 
         masked = ImageFindings(
-            # spec §5.2：Agent 之間不傳 OCR 全文，只傳摘要
+            # Agent 之間不傳 OCR 全文，只傳摘要
             ocr_summary=mask_pii(findings.ocr_summary)[0][:OCR_SUMMARY_MAX],
             urls=found_urls,
             scam_tactics=[mask_pii(t)[0] for t in findings.scam_tactics],

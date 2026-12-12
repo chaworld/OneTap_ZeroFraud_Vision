@@ -2,7 +2,7 @@ package com.example.one_fraud_vision.core
 
 /**
  * 地端證據的強度。[wire] 是上雲時 ruleHits.severity 的字面值。GAP = 證據缺口(資料不足或品質不夠),不是風險訊號。
- * HIGH 只給話術規則([ScamPatternHit.toEvidence]),與 MEDIUM 一起對齊 iOS RuleHitSummary.severity 的 high/medium。
+ * HIGH 只給話術規則([ScamPatternHit.toEvidence])。
  */
 enum class EvidenceStrength(val wire: String) {
     STRONG("strong"), HIGH("high"), MEDIUM("medium"), WEAK("weak"), GAP("gap")

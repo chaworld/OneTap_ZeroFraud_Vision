@@ -1,8 +1,8 @@
-"""組裝 multi／single 流程與 ADK App（spec §5.1、§9.1、§9.2）。
+"""組裝 multi／single 流程與 ADK App。
 
-Ruling R2：工具與 callback 都用 config.get_settings() 讀設定，所以 build_root_agent／build_app
+工具與 callback 都用 config.get_settings() 讀設定，所以 build_root_agent／build_app
 會先呼叫 config.set_active_settings(settings)。代價：同一個行程裡用不同設定建兩個 App 會互相干擾
-（後建的設定生效）。批次實驗請一個行程只跑一組設定。
+（後建的設定生效），所以一個行程只跑一組設定。
 """
 from __future__ import annotations
 
@@ -43,7 +43,7 @@ def build_root_agent(settings: Settings, model_factory: ModelFactory | None = No
             # 查證由程式直接執行（同 multi）：文字裡的網址在這裡查；圖中網址由 add_urls_from_image 登記後立即查
             sub_agents=[intake, build_evidence(settings), build_single(settings, factory("single")), finalizer],
         )
-    # 反方審查（影子政策 ev-1）預設關閉：關閉時不向 model factory 要 critic 角色，流程與以前完全相同
+    # 反方審查（影子政策 ev-1）預設關閉：關閉時不向 model factory 要 critic 角色
     critic = [build_critic(settings, factory("critic"))] if settings.critic_enabled else []
     return SequentialAgent(
         name="scam_pipeline",

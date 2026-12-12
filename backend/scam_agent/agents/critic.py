@@ -4,7 +4,7 @@
 - 沒有任何工具、不查證、不看使用者原文；證據清單與判定理由都含外部資料，一律包進資料界線。
 - 執行期閘門（evidence_policy.critic_needed）：只有影子 r ∈ {R2,R3}、舊判定 ≥ 潛在風險，或 LLM 與證據等級相差 ≥2 級才呼叫模型。
 - 模型例外或輸出無效 → state[K_CRITIC] 為 None 並記錄，絕不影響舊判定；結果只會在 finalizer 由 apply_critic 套用到影子評估。
-- 取樣參數：Anthropic API 自 2026-10-21 起，請求帶 temperature／top_p／top_k 一律回 400。ADK AnthropicLlm 只在
+- 取樣參數：Anthropic API 請求帶 temperature／top_p／top_k 會回 400。ADK AnthropicLlm 只在
   generate_content_config 有設這些值時才轉送、不會自行帶入，所以這裡刻意只設 max_output_tokens。
 """
 from __future__ import annotations

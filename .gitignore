@@ -10,10 +10,6 @@ vpn-dns/config/vpn.env
 vpn-dns/config/adguard.auth
 
 # ---- 工具與紀錄 ----
-.claude/
-agent-logs/
-.firecrawl/
-.playwright-cli/
 .idea/
 .vscode/
 *.iml
@@ -25,7 +21,6 @@ Thumbs.db
 .venv/
 __pycache__/
 *.pyc
-.pytest_cache/
 .adk/
 backend/data/
 

@@ -121,7 +121,7 @@ _IMAGE_B64_FIELD_MAX = image_b64_limit(_config.DEFAULT_MAX_IMAGE_BYTES) * 4  # �
 
 
 class EscalationContext(BaseModel):
-    """App 地端層送上來的內容。欄位名稱沿用 App 原本的寫法；沒列出的欄位會被接受但不使用。
+    """App 地端層送上來的內容。沒列出的欄位會被接受但不使用。
 
     ruleHits、localRisk、injectionDetected 是未經驗證的用戶端提示：寬鬆解析（格式不對就當沒送，不擋請求），
     而且只能讓判讀更謹慎，不能降低風險、也不影響黑名單寫入。
@@ -255,7 +255,7 @@ class ShadowOut(BaseModel):
 
 
 class Detail(BaseModel):
-    """後端原本的判定細節；App 用不到可以忽略。"""
+    """後端的判定細節；App 用不到可以忽略。"""
 
     verdict: Level
     confidence: str
@@ -556,7 +556,7 @@ TIMEOUT_ADVICE = "請先不要點擊連結或依照內容操作；有疑問請�
 
 
 def timeout_response(ctx: EscalationContext, text: str) -> AnalyzeResponse:
-    """整體期限到了：不回錯誤，回一份謹慎報告（未知，不是安全；spec §2）。
+    """整體期限到了：不回錯誤，回一份謹慎報告（未知，不是安全）。
 
     分析被中途取消，所以不會有黑名單寫入，也沒有 analyses 紀錄。
     """

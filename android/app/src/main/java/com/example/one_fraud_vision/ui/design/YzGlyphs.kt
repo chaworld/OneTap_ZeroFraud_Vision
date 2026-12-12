@@ -70,7 +70,7 @@ private val PointerPath = Path().apply {
 
 /**
  * 指標手:只指向下一步或重點(按鈕左側、建議清單項目符號、提醒框前綴、品牌銘牌)。
- * 比例 2:1,[width] 為寬;鏤空處透出底色(以 BlendMode.Clear 移植 SVG mask)。
+ * 比例 2:1,[width] 為寬;鏤空處透出底色(以 BlendMode.Clear 實作)。
  */
 @Composable
 fun Manicule(

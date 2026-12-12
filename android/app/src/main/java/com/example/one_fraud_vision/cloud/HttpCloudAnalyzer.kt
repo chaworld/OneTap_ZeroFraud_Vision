@@ -49,7 +49,7 @@ internal object CloudRequestSanitizer {
 }
 
 /**
- * POST {base}/v1/analyze(後端規格同 iOS)。後端網址與金鑰每次請求都從 [config] 讀取。
+ * POST {base}/v1/analyze。後端網址與金鑰每次請求都從 [config] 讀取。
  * 失敗一律回 [CloudResult.Failure](帶分類的 [BackendFailure]),不拋例外。
  * 圖片超過 3MB 先縮小;後端回 413 時用 [imageDownscaler] 縮小重送一次,第二次 413 就放棄。
  */

@@ -239,7 +239,7 @@ private fun BottomBarFrame(modifier: Modifier, content: @Composable ColumnScope.
 }
 
 /**
- * 結果頁動作列,主次與排法由 [YzLevel.actionLayout] 決定(STYLE_GUIDE §10):
+ * 結果頁動作列,主次與排法由 [YzLevel.actionLayout] 決定:
  * 危險=主「撥打 165」、次「告訴家人」「向 165 檢舉」並排;可疑=主「告訴家人」、次「撥打 165」;安全=只有「告訴家人」。
  * 字型縮放 ≥1.5 時並排的次按鈕改直排。
  */

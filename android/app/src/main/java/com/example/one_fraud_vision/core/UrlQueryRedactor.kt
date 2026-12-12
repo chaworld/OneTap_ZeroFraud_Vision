@@ -3,7 +3,7 @@ package com.example.one_fraud_vision.core
 import java.net.URLDecoder
 
 /**
- * 網址參數遮蔽(移植自 iOS URLQueryRedactor)。host、path、參數順序不變;
+ * 網址參數遮蔽。host、path、參數順序不變;
  * 敏感名稱參數、值含個資的參數換成 REDACTED;fragment 一律去除;冪等。
  */
 object UrlQueryRedactor {

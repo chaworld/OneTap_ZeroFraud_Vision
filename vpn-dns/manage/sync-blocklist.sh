@@ -72,8 +72,7 @@ fi
 # 名稱|網址
 DOMAIN_FEEDS=(
   "AdGuard DNS filter|https://adguardteam.github.io/HostlistsRegistry/assets/filter_1.txt"
-  # URLhaus 原本的 hostfile 下載網址已停用（2026-10 起回 HTTP 410 Gone），
-  # 改用 AdGuard 清單庫維護的 URLhaus 鏡像
+  # URLhaus 使用 AdGuard 清單庫維護的鏡像
   "URLhaus Malicious URL|https://adguardteam.github.io/HostlistsRegistry/assets/filter_11.txt"
   "Phishing Army Extended|https://phishing.army/download/phishing_army_blocklist_extended.txt"
   "OISD Small|https://small.oisd.nl/"

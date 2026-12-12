@@ -9,7 +9,7 @@ import java.time.ZoneId
 import java.time.format.DateTimeFormatter
 import java.util.Locale
 
-/** 模型大小的顯示:十進位 GB(1 GB = 10 億位元組),與 Hugging Face、iOS 版一致,取小數兩位。 */
+/** 模型大小的顯示:十進位 GB(1 GB = 10 億位元組),與 Hugging Face 一致,取小數兩位。 */
 object GbText {
     private const val BYTES_PER_GB = 1_000_000_000.0
 

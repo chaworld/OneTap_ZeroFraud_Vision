@@ -1,1 +1,1 @@
-"""Telemetry plugin（spec §9.1）。"""
+"""Telemetry plugin。"""

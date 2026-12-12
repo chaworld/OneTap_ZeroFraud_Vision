@@ -2,7 +2,7 @@ package com.example.one_fraud_vision.core
 
 import java.util.regex.Pattern
 
-/** 話術規則的嚴重度(對齊 iOS RuleSeverity)。[wire] 是上雲時 ruleHits.severity 的字面值。 */
+/** 話術規則的嚴重度。[wire] 是上雲時 ruleHits.severity 的字面值。 */
 enum class ScamRuleSeverity(val wire: String) {
     HIGH("high"), MEDIUM("medium")
 }
@@ -14,7 +14,7 @@ data class ScamPatternHit(
     val severity: ScamRuleSeverity,
     val matchedText: String
 ) {
-    /** 地端證據標記(上雲時的 ruleHits:id/category/severity 與 iOS RuleHitSummary 相同,不含命中片段)。 */
+    /** 地端證據標記(上雲時的 ruleHits:id/category/severity,不含命中片段)。 */
     fun toEvidence(): LocalEvidence = LocalEvidence(
         ruleId, category,
         when (severity) {
@@ -25,7 +25,7 @@ data class ScamPatternHit(
 }
 
 /**
- * 台灣常見詐騙話術的黑名單正則比對(移植自 iOS ScamPatternMatcher 的話術規則表,規則 id、類別、嚴重度、正則逐條相同)。
+ * 台灣常見詐騙話術的黑名單正則比對。
  * 在 [TextNormalizer] 正規化後的文字上比對(全形、零寬字元、簡體、漢字間的空白與標點都不會讓規則漏掉);
  * 不分大小寫、`.` 可跨行(OCR 斷行不影響)。每條規則最多回報一次命中。注入規則在 [InjectionDetector],不在這裡。
  */
@@ -34,7 +34,7 @@ object ScamPatternMatcher {
     const val SNIPPET_LIMIT = 40
 
     class Rule(val id: String, val category: String, val severity: ScamRuleSeverity, pattern: String) {
-        // 對齊 NSRegularExpression 的 caseInsensitive + dotMatchesLineSeparators;ICU 的 \s、\d 是 Unicode 字元類別
+        // 不分大小寫、`.` 可跨行;\s、\d 是 Unicode 字元類別
         val regex: Pattern = compileUnicode(pattern)
     }
 
@@ -57,7 +57,7 @@ object ScamPatternMatcher {
     private val H = ScamRuleSeverity.HIGH
     private val M = ScamRuleSeverity.MEDIUM
 
-    /** 規則表(與 iOS 同順序)。`.{0,N}` 讓關鍵詞之間容許少量間隔。 */
+    /** 規則表。`.{0,N}` 讓關鍵詞之間容許少量間隔。 */
     val rules: List<Rule> = listOf(
         rule("installment-cancel", "假客服：解除分期", H,
             """(解除|取消).{0,6}(分期|重複扣款)|分期.{0,8}設定錯誤|(訂單|設定).{0,6}(設定錯誤|錯誤|異常).{0,16}(解除|取消|分期)"""),
@@ -105,7 +105,7 @@ object ScamPatternMatcher {
             """(下載|安裝).{0,8}(遠端|遠端控制|AnyDesk|TeamViewer|投資APP|投資App)|遠端(協助|操作|控制)"""),
     )
 
-    /** 正規化後比對(對齊 iOS matchScamPatterns)。[converter] 只給 JVM 測試注入簡轉繁;null = 用系統轉換器。 */
+    /** 正規化後比對。[converter] 只給 JVM 測試注入簡轉繁;null = 用系統轉換器。 */
     fun match(text: String, converter: TextNormalizer.HansHantConverter? = null): List<ScamPatternHit> {
         val normalized = if (converter == null) TextNormalizer.normalize(text) else TextNormalizer.normalize(text, converter)
         return matchNormalized(normalized)

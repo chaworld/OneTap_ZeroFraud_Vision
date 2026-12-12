@@ -3,7 +3,7 @@ package com.example.one_fraud_vision.ui.result
 import com.example.one_fraud_vision.cloud.FeedbackKind
 import com.example.one_fraud_vision.cloud.FeedbackOutcome
 
-/** 「回報判斷有誤」與「請雲端再確認」的固定文案(逐字對照 iOS)。 */
+/** 「回報判斷有誤」與「請雲端再確認」的固定文案。 */
 object ResultFlowCopy {
     const val FEEDBACK_BUTTON = "回報判斷有誤"
     const val FEEDBACK_QUESTION = "這次的判斷哪裡不對？"

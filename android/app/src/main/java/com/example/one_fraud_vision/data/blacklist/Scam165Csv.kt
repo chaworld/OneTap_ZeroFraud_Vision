@@ -5,7 +5,7 @@ import java.io.InputStream
 import java.io.InputStreamReader
 import java.io.Reader
 
-/** 165 名單的 CSV 切列、host 正規化與 160055 解析(對齊 iOS Scam165CSV)。 */
+/** 165 名單的 CSV 切列、host 正規化與 160055 解析。 */
 object Scam165Csv {
     private const val BOM = '\ufeff'
     private const val PEEK_LIMIT = 8192

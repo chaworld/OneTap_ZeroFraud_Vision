@@ -21,7 +21,7 @@ data class PixelRect(val left: Int, val top: Int, val right: Int, val bottom: In
 }
 
 /**
- * 人臉像素化的純計算(移植自 iOS FaceRedactor,不碰 Android API,可在 JVM 測試)。
+ * 人臉像素化的純計算(不碰 Android API)。
  * 臉框每邊外擴 [EXPANSION](相對臉框寬、高),裁在圖內並取整;寬或高不足 2 的框丟棄。
  * 色塊大小 = max(2, 短邊 / [BLOCKS_ACROSS_SHORT_SIDE]),短邊約剩 5 個色塊;每個色塊填該區平均色(縮小再最近鄰放大)。
  */
