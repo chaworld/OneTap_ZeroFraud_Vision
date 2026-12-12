@@ -125,7 +125,7 @@ object InjectionDetector {
     ).map { Regex(Regex.escape(it)) }
 
     // 零寬字元、軟連字號、詞連接符:攻擊者拿來拆字躲規則
-    private val invisibleChars = setOf('​', '‌', '‍', '﻿', '⁠', '­', '᠎')
+    private val invisibleChars = setOf('\u200b', '\u200c', '\u200d', '\ufeff', '\u2060', '\u00ad', '\u180e')
 
     private fun normalize(text: String): String =
         TextNormalizer.normalize(text).lowercase()

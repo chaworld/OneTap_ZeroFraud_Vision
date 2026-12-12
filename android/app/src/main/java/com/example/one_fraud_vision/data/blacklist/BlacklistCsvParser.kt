@@ -5,7 +5,7 @@ import com.example.one_fraud_vision.core.BlacklistMatcher
 /** 解析 165 黑名單 CSV(表頭含「網域」欄),回傳正規化且去重的條目。 */
 object BlacklistCsvParser {
     private const val DOMAIN_HEADER = "網域"
-    private const val BOM = '﻿'
+    private const val BOM = '\ufeff'
 
     fun parse(csv: String): List<String> {
         val text = csv.trimStart(BOM)

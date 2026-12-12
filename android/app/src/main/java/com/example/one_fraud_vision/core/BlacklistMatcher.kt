@@ -69,7 +69,7 @@ class BlacklistMatcher(entries: Collection<String>) {
         private val portRegex = Regex(":\\d*$")
 
         fun normalizeEntry(raw: String): String? {
-            var s = raw.trim().trimStart('﻿').trim()
+            var s = raw.trim().trimStart('\ufeff').trim()
             if (s.isEmpty()) return null
             if (s.lowercase().startsWith(REGEX_PREFIX)) {
                 val body = s.substring(REGEX_PREFIX.length)

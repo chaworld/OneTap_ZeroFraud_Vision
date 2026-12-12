@@ -7,7 +7,7 @@ import java.io.Reader
 
 /** 165 名單的 CSV 切列、host 正規化與 160055 解析(對齊 iOS Scam165CSV)。 */
 object Scam165Csv {
-    private const val BOM = '﻿'
+    private const val BOM = '\ufeff'
     private const val PEEK_LIMIT = 8192
     private const val COLUMN_URL = "網址"
     private const val COLUMN_NAME = "網站名稱"
@@ -15,7 +15,7 @@ object Scam165Csv {
 
     /** 名單欄位前後常見的雜訊:空白與換行(含全形空白)、問號、分號、逗號、頓號、句點(含全形)、引號、零寬字元。 */
     private val edgeNoise: Set<Char> =
-        "?？;；,，、.。\"'“”‘’「」『』　​‌‍⁠﻿".toSet()
+        "?？;；,，、.。\"'“”‘’「」『』　\u200b\u200c\u200d\u2060\ufeff".toSet()
 
     // region 文字準備
 

@@ -236,7 +236,7 @@ object LookalikeDomain {
 
     // MARK: - host 正規化(對齊 iOS Scam165CSV.normalizeHost)
 
-    private const val EDGE_NOISE = "?？;；,，、.。\"'“”‘’「」『』　​‌‍⁠﻿"
+    private const val EDGE_NOISE = "?？;；,，、.。\"'“”‘’「」『』　\u200b\u200c\u200d\u2060\ufeff"
 
     private fun isEdgeNoise(c: Char): Boolean = c.isWhitespace() || c in EDGE_NOISE
 

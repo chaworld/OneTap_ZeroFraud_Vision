@@ -1,6 +1,6 @@
 """各 Agent 的系統指示。
 
-SCAM_KNOWLEDGE 原文照抄現有 App 的 AutoRecognize3/Model/Utilities/PromptFactory.swift
+SCAM_KNOWLEDGE 與 App 端的詐騙知識提示詞保持一致
 「詐騙手法知識庫」類型 1～8，請勿改寫（改了就和現有 App 的判讀基準不一致）。
 
 注意：ADK 會把指示中的 {state_key} 換成 session state 的值；指示文字裡不要出現其他大括號。

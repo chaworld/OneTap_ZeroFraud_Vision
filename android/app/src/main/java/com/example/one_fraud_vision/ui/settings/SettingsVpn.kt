@@ -99,7 +99,7 @@ internal fun VpnContent(vpn: VpnState, onToggle: () -> Unit, onRemove: () -> Uni
 /** VPN 防護的文字(與 iOS 一致),純邏輯。 */
 object VpnText {
     const val DESCRIPTION =
-        "在實驗室 Wi-Fi 使用，所有網路流量會經過防詐過濾。第一次開啟時，手機會要求允許建立 VPN。開啟 VPN 防護會關閉主動防禦。"
+        "連上防護伺服器後，所有網路流量會經過防詐過濾。第一次開啟時，手機會要求允許建立 VPN。開啟 VPN 防護會關閉主動防禦。"
     const val REMOVE_TITLE = "移除 VPN 防護？"
     const val REMOVE_BODY = "這會停止 VPN、移除手機上的設定，並通知防護服務取消此裝置的註冊。"
     const val ACTIVE_NOTICE_TITLE = "VPN 防護已開啟"

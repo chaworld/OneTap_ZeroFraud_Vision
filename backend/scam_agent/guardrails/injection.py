@@ -40,7 +40,7 @@ def detect_injection(text: str) -> bool:
     return bool(_RE.search(_norm(text)))
 
 
-_SEP = r"[\s​-‏⁠﻿]*"
+_SEP = r"[\s\u200b-\u200f\u2060\ufeff]*"
 
 
 def _marker_re(marker: str) -> re.Pattern[str]:
