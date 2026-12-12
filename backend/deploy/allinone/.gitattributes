@@ -1,0 +1,5 @@
+# 腳本與容器內檔案一律用 LF：Windows 的 Git 若轉成 CRLF，shebang 會壞掉
+* text=auto
+*.sh text eol=lf
+vpn/* text eol=lf
+smoke/* text eol=lf

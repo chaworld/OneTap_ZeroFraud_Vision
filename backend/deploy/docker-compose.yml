@@ -1,0 +1,35 @@
+# Docker + Caddy：Caddy 對外處理 HTTPS（自動申請憑證），api 只在內部網路給 Caddy 用。
+# 啟動前設定網域：export DOMAIN=api.example.com（或在 deploy/.env 寫 DOMAIN=...），DNS 要先指到這台主機。
+# 用法：cd deploy && docker compose up -d --build
+services:
+  api:
+    build: ..
+    env_file: ../.env
+    environment:
+      SCAM_TRUST_PROXY: "1"
+      SCAM_API_HOST: "0.0.0.0"
+    volumes:
+      - scam-data:/app/data
+    expose:
+      - "8080"
+    restart: unless-stopped
+
+  caddy:
+    image: caddy:2
+    ports:
+      - "80:80"
+      - "443:443"
+    environment:
+      DOMAIN: ${DOMAIN:?請先設定 DOMAIN（例如 api.example.com）}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      - caddy-config:/config
+    depends_on:
+      - api
+    restart: unless-stopped
+
+volumes:
+  scam-data:
+  caddy-data:
+  caddy-config:

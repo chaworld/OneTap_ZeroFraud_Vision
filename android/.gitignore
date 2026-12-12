@@ -1,0 +1,36 @@
+# Build outputs
+build/
+.gradle/
+.kotlin/
+.externalNativeBuild
+.cxx
+/captures
+*.apk
+*.aab
+*.ap_
+*.dex
+*.class
+
+# Local / IDE
+local.properties
+*.iml
+.idea/
+.DS_Store
+Thumbs.db
+
+# AI / tooling (non-app)
+.claude/
+agent-logs/
+.playwright-cli/
+.firecrawl/
+
+# Signing & secrets
+*.jks
+*.keystore
+keystore.properties
+
+# Logs
+*.log
+
+# Experiment data (local only)
+experiments/

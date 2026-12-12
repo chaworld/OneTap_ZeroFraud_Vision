@@ -1,0 +1,99 @@
+# 一指視界（OneTap ZeroFraud Vision）all-in-one：後端判讀 API + WireGuard VPN + AdGuard Home DNS 過濾
+# 用法：cp .env.example .env（填好）→ docker compose up -d --build   （說明見 README.md）
+#
+# 兩個容器、一個預設網路（compose 內部）：
+#   vpn  WireGuard + AdGuard Home + 裝置註冊服務 + nftables（只在這個容器自己的 netns）+ 每日情資同步
+#   api  後端判讀 API（build 自 repo 根目錄的 Dockerfile）
+# 註冊服務的 Unix socket 放在 named volume enroll-run，兩個容器共用。
+name: zf-allinone
+
+services:
+  vpn:
+    build:
+      context: ./vpn
+    image: zf-allinone/vpn:local
+    restart: unless-stopped
+    # 不用 host network、不用 privileged。只給需要的 capability：
+    #   NET_ADMIN          建立 wg 介面、路由、載入 nftables 規則（核心一定要這個）
+    #   NET_BIND_SERVICE   AdGuard 綁 53 port
+    #   CHOWN              把註冊服務的 socket 交給後端容器的 uid
+    #   DAC_OVERRIDE/FOWNER 以 root 讀寫 volume 內由不同擁有者建立的檔案
+    # 沒有 SYS_MODULE：容器不需要自己 modprobe，核心在建立 wireguard 介面時會自行載入模組
+    #（和 README 的 WG_NFT_OK 測試指令一樣）；載入不了就退回 wireguard-go，不需要額外權限。
+    cap_drop: [ALL]
+    cap_add: [NET_ADMIN, NET_BIND_SERVICE, CHOWN, DAC_OVERRIDE, FOWNER]
+    devices:
+      - /dev/net/tun:/dev/net/tun   # 只有退回 wireguard-go 時才用到
+    sysctls:
+      net.ipv4.ip_forward: "1"      # 只影響這個容器的 netns
+    environment:
+      WG_ENDPOINT: ${WG_ENDPOINT:?請在 .env 設定 WG_ENDPOINT（筆電在手機所連網路上的 IP）}
+      WG_PORT: ${WG_PORT:-51820}
+      WG_SUBNET: ${WG_SUBNET:-10.66.66.0/24}
+      WG_MTU: ${WG_MTU:-1380}
+      WG_MODE: ${WG_MODE:-auto}
+      API_PORT: ${API_PORT:-8080}
+      MAX_DEVICES: ${MAX_DEVICES:-50}
+      ADGUARD_ADMIN_PASSWORD: ${ADGUARD_ADMIN_PASSWORD:?請在 .env 設定 ADGUARD_ADMIN_PASSWORD}
+      ADGUARD_UPSTREAM_DNS: ${ADGUARD_UPSTREAM_DNS:-https://dns10.quad9.net/dns-query}
+      SYNC_INTERVAL_HOURS: ${SYNC_INTERVAL_HOURS:-24}
+    ports:
+      # WireGuard。容器內也聽同一個 port，所以 .env 的 WG_PORT 同時是「對外 port」與「Endpoint 的 port」
+      - "${WG_PORT:-51820}:${WG_PORT:-51820}/udp"
+      # AdGuard 管理頁：只對宿主機本機（127.0.0.1）開放，VPN 用戶與區網都連不到
+      - "127.0.0.1:${ADGUARD_ADMIN_PORT:-3000}:3000"
+    volumes:
+      - wg-state:/etc/wireguard              # 伺服器金鑰、peers
+      - adguard-state:/var/lib/adguardhome   # AdGuard 設定與資料、情資快取
+      - enroll-run:/run/zerofraud-vpn        # 註冊服務的 Unix socket
+      - ./vpn/blocklist.txt:/etc/zerofraud/blocklist.txt:ro   # 自訂封鎖規則；改完執行 vpn-ctl sync
+    depends_on:
+      api:
+        condition: service_started
+    healthcheck:
+      test: ["CMD", "vpn-ctl", "health"]
+      interval: 10s
+      timeout: 8s
+      retries: 6
+      start_period: 40s
+
+  api:
+    build:
+      context: ../..            # repo 根目錄（有 Dockerfile 與 scam_agent/）
+      dockerfile: Dockerfile
+    image: zf-allinone/api:local
+    restart: unless-stopped
+    # 沒有金鑰就不啟動：預設要開驗證。真的要關驗證請在 .env 設 SCAM_AUTH_DISABLED=1（不建議）
+    command:
+      - sh
+      - -c
+      - |
+        if [ -z "$$SCAM_AUTH_DISABLED" ]; then
+          case "$$SCAM_API_KEYS" in
+            ""|*CHANGE_ME*) echo "SCAM_API_KEYS 沒設或還是範例的佔位值，請在 .env 填入自己的金鑰（例如 openssl rand -hex 16）" >&2; exit 1 ;;
+          esac
+        fi
+        exec python -m scam_agent.api
+    env_file: .env
+    environment:
+      SCAM_API_HOST: "0.0.0.0"
+      SCAM_API_PORT: "8080"
+      SCAM_VPN_ENROLL_SOCKET: /run/zerofraud-vpn/enroll.sock
+      # 不開 SCAM_TRUST_PROXY：X-Forwarded-For 可被偽造，開了外人能繞過限流
+    ports:
+      - "${API_PORT:-8080}:8080"
+    volumes:
+      - api-data:/app/data
+      - enroll-run:/run/zerofraud-vpn:ro
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8080/health', timeout=3)"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+      start_period: 15s
+
+volumes:
+  wg-state:
+  adguard-state:
+  api-data:
+  enroll-run:

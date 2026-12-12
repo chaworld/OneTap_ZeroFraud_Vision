@@ -1,0 +1,158 @@
+#!/bin/bash
+# 容器內的管理指令。用法：docker compose exec vpn vpn-ctl <指令>
+#   health                      健康檢查（compose healthcheck 用）
+#   status                      WireGuard 與註冊裝置狀態
+#   sync                        同步威脅情資（惡意 IP → nftables；網域 → AdGuard）
+#   add-client <名稱>           建立一份手動用的手機/筆電設定檔（存在 /etc/wireguard/clients/）
+#   revoke <名稱>               移除 add-client 建立的裝置
+#   rehome [新Endpoint]         把 /etc/wireguard/clients/*.conf 的 Endpoint 換成新位址
+source /usr/local/lib/zf/common.sh
+source /usr/local/lib/zf/firewall.sh
+
+cmd_health() {
+  ip link show "$WG_IFACE" >/dev/null 2>&1
+  [[ -S "$ENROLL_SOCKET" ]]
+  nft list table inet "$NFT_TABLE" >/dev/null 2>&1
+  curl -fsS -o /dev/null --max-time 3 "${AGH_URL}/"
+  [[ -n "$(dig +short +time=2 +tries=1 @"$WG_SERVER_IP" localhost A)" ]]
+}
+
+cmd_status() {
+  echo "WireGuard 模式：$(cat /run/zf-wg-mode 2>/dev/null || echo '?')  endpoint：$(endpoint_full)"
+  wg show "$WG_IFACE"
+  echo "--- 已註冊的 App 裝置 ---"
+  curl -fsS --unix-socket "$ENROLL_SOCKET" http://enroll/devices
+  echo
+}
+
+cmd_sync() {
+  local tmp url name feed n existing payload rules_json c
+  tmp="$(mktemp -d)"
+  trap 'rm -rf "${tmp:?}"' RETURN
+
+  # --- 1. 自訂規則（最快、最重要，先做）---
+  # set_rules 是整份覆寫：blocklist.txt 是唯一的真相來源，在網頁上手動加的自訂規則下次同步會被蓋掉
+  if ! ag_get status >/dev/null 2>&1; then warn "連不上 AdGuard API，跳過網域清單同步"; return 0; fi
+  if [[ -f "$CUSTOM_RULES" ]]; then
+    rules_json="$(python3 - "$CUSTOM_RULES" <<'PY'
+import json, sys
+rules = [l.strip() for l in open(sys.argv[1], encoding="utf-8")
+         if l.strip() and not l.lstrip().startswith("#")]
+print(json.dumps({"rules": rules}))
+PY
+)"
+    if ag_post filtering/set_rules "$rules_json" >/dev/null 2>&1; then
+      ok "自訂規則已推送（$(python3 -c 'import json,sys; print(len(json.loads(sys.argv[1])["rules"]))' "$rules_json") 條）"
+    else warn "自訂規則推送失敗"; fi
+  fi
+
+  # --- 2. 惡意 IP → nftables ---
+  local ip_sources=("https://feodotracker.abuse.ch/downloads/ipblocklist.txt" "https://www.spamhaus.org/drop/drop.txt")
+  if nft list table inet "$NFT_TABLE" >/dev/null 2>&1; then
+    info "抓取惡意 IP 情資"
+    : > "${tmp}/ips.raw"
+    for url in "${ip_sources[@]}"; do
+      if curl -fsSL --max-time 30 --retry 2 "$url" >> "${tmp}/ips.raw" 2>/dev/null; then ok "  ${url}"
+      else warn "  抓取失敗，跳過：${url}"; fi
+    done
+    grep -oE '^[0-9]{1,3}(\.[0-9]{1,3}){3}(/[0-9]{1,2})?' "${tmp}/ips.raw" \
+      | grep -vE '^(0\.|127\.|10\.|172\.(1[6-9]|2[0-9]|3[01])\.|192\.168\.|169\.254\.|22[4-9]\.|2[3-5][0-9]\.)' \
+      | sort -u > "${tmp}/ips.clean" || true
+    n="$(wc -l < "${tmp}/ips.clean")"
+    if [[ "$n" -gt 0 ]]; then
+      split -l 500 "${tmp}/ips.clean" "${tmp}/chunk_"
+      {
+        echo "flush set inet ${NFT_TABLE} blocked_v4"
+        for c in "${tmp}"/chunk_*; do
+          echo "add element inet ${NFT_TABLE} blocked_v4 { $(paste -sd, "$c") }"
+        done
+      } > "${tmp}/blocklist.nft"
+      if nft -f "${tmp}/blocklist.nft" 2>"${tmp}/nft.err"; then
+        install -m 600 "${tmp}/blocklist.nft" "${ZF_STATE}/blocklist.nft"
+        ok "惡意 IP 黑名單已更新（${n} 筆）"
+      else warn "nftables 載入失敗：$(cat "${tmp}/nft.err")"; fi
+    else warn "沒有抓到任何 IP，保留原有黑名單"; fi
+  fi
+
+  # --- 3. 網域清單 → AdGuard 訂閱 ---
+  local feeds=(
+    "AdGuard DNS filter|https://adguardteam.github.io/HostlistsRegistry/assets/filter_1.txt"
+    "URLhaus Malicious URL|https://adguardteam.github.io/HostlistsRegistry/assets/filter_11.txt"
+    "Phishing Army Extended|https://phishing.army/download/phishing_army_blocklist_extended.txt"
+    "OISD Small|https://small.oisd.nl/"
+  )
+  info "訂閱網域黑名單"
+  existing="$(ag_get filtering/status || echo '{}')"
+  for feed in "${feeds[@]}"; do
+    name="${feed%%|*}"; url="${feed##*|}"
+    if grep -qF "$url" <<<"$existing"; then echo "      已訂閱：${name}"; continue; fi
+    payload="$(python3 -c 'import json,sys; print(json.dumps({"name":sys.argv[1],"url":sys.argv[2],"whitelist":False}))' "$name" "$url")"
+    if ag_post filtering/add_url "$payload" >/dev/null 2>&1; then ok "  已加入：${name}"; else warn "  加入失敗：${name}"; fi
+  done
+  if ag_post filtering/refresh '{"whitelist":false}' >/dev/null 2>&1; then
+    ok "已要求 AdGuard 重新整理所有清單"
+  else warn "重新整理失敗"; fi
+}
+
+cmd_add_client() {
+  local name="${1:-}"
+  [[ "$name" =~ ^[A-Za-z0-9_-]{1,50}$ ]] || die "用法：vpn-ctl add-client <名稱>（英數、底線、減號，最長 50 字）"
+  local id="manual-${name}" priv pub resp addr spk body
+  [[ ! -e "${WG_CLIENTS_DIR}/${name}.conf" ]] || die "已經有這份設定檔：${WG_CLIENTS_DIR}/${name}.conf"
+  priv="$(wg genkey)"; pub="$(echo "$priv" | wg pubkey)"
+  body="$(python3 -c 'import json,sys; print(json.dumps({"device_id":sys.argv[1],"public_key":sys.argv[2]}))' "$id" "$pub")"
+  resp="$(curl -fsS --unix-socket "$ENROLL_SOCKET" -H 'Content-Type: application/json' -d "$body" http://enroll/devices)" \
+    || die "註冊失敗（註冊服務沒起來？）"
+  addr="$(python3 -c 'import json,sys; print(json.loads(sys.argv[1])["address"])' "$resp")"
+  spk="$(python3 -c 'import json,sys; print(json.loads(sys.argv[1])["serverPublicKey"])' "$resp")"
+  (umask 077; cat > "${WG_CLIENTS_DIR}/${name}.conf" <<CONF
+[Interface]
+PrivateKey = ${priv}
+Address    = ${addr}
+DNS        = ${WG_SERVER_IP}
+MTU        = ${WG_MTU}
+
+[Peer]
+PublicKey           = ${spk}
+Endpoint            = $(endpoint_full)
+AllowedIPs          = 0.0.0.0/0
+PersistentKeepalive = 25
+CONF
+  )
+  ok "已建立 ${WG_CLIENTS_DIR}/${name}.conf（裝置 ID：${id}）"
+  echo "取出設定檔：docker compose exec vpn cat ${WG_CLIENTS_DIR}/${name}.conf"
+}
+
+cmd_revoke() {
+  local name="${1:-}"
+  [[ "$name" =~ ^[A-Za-z0-9_-]{1,50}$ ]] || die "用法：vpn-ctl revoke <名稱>"
+  curl -fsS -X DELETE --unix-socket "$ENROLL_SOCKET" "http://enroll/devices/manual-${name}" >/dev/null \
+    || die "找不到裝置 manual-${name}"
+  rm -f "${WG_CLIENTS_DIR:?}/${name:?}.conf"
+  ok "已移除 manual-${name}"
+}
+
+cmd_rehome() {
+  [[ -z "${1:-}" ]] || WG_ENDPOINT="$1"
+  local ep f n=0
+  ep="$(endpoint_full)"
+  info "新的 Endpoint：${ep}"
+  shopt -s nullglob
+  for f in "${WG_CLIENTS_DIR}"/*.conf; do
+    sed -i -E "s|^Endpoint([[:space:]]*)=.*|Endpoint\1= ${ep}|" "$f"
+    ok "已更新 $(basename "$f")"; n=$((n+1))
+  done
+  [[ $n -gt 0 ]] || info "沒有 add-client 建立的設定檔需要更新"
+  echo "注意：用 App 註冊的手機，Endpoint 是註冊時回傳的，要在 App 裡重新註冊一次（沿用原本的 VPN 位址）。"
+  echo "      若要讓後續註冊回傳新位址，請改 .env 的 WG_ENDPOINT 後執行 docker compose up -d（./rehome.sh 會一次做完）。"
+}
+
+case "${1:-}" in
+  health) cmd_health ;;
+  status) cmd_status ;;
+  sync) cmd_sync ;;
+  add-client) shift; cmd_add_client "$@" ;;
+  revoke) shift; cmd_revoke "$@" ;;
+  rehome) shift; cmd_rehome "$@" ;;
+  *) sed -n '2,9p' "$0"; exit 1 ;;
+esac

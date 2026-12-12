@@ -1,0 +1,24 @@
+# =============================================================
+#  自訂封鎖規則（AdGuard Home 語法）
+#
+#  這個檔會被 manage/sync-blocklist.sh 推送到 AdGuard Home 的
+#  「自訂過濾規則」。之後後端從 Firebase / 165 反詐騙資料庫
+#  拉下來的名單，就是覆寫這個檔再重跑腳本。
+#
+#  常用語法：
+#    ||example.com^              封鎖 example.com 及其所有子網域
+#    ||ads.example.com^          只封鎖這個子網域
+#    @@||safe.example.com^       白名單（例外，優先於封鎖規則）
+#    ||evil.com^$dnsrewrite=NXDOMAIN   回 NXDOMAIN
+#    /.*\.top$/                  正規表示式：封鎖所有 .top 網域
+#
+#  以 # 開頭的是註解，空行會被忽略。
+# =============================================================
+
+# --- 驗證用測試網域（預設停用；要驗證過濾是否生效時取消註解再同步）---
+# 這幾個是公認的測試用網域，不是真的惡意站台
+# ||testsafebrowsing.appspot.com^
+# ||malware.testing.google.test^
+
+# --- 你自己的黑名單放這裡 ---
+# ||phishing-example.tw^

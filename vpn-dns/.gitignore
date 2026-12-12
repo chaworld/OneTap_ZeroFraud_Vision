@@ -1,0 +1,17 @@
+# 機密：AdGuard 管理帳密
+config/adguard.auth
+
+# 實際設定（由 config/vpn.env.example 複製）
+config/vpn.env
+
+# 安裝時產生的執行期檔案（AdGuard 程式與資料、防火牆規則、黑名單快取）
+runtime/
+
+# 主機狀態快照
+snapshots/
+
+# 從伺服器下載的手機設定檔與 QR code（內含私鑰）
+clients/
+
+# 這台主機安裝時 apt 實際裝上的套件清單（主機自己的紀錄）
+.installed-packages

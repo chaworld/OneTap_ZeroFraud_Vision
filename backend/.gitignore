@@ -1,0 +1,13 @@
+.venv/
+.env
+data/
+__pycache__/
+.adk/
+.pytest_cache/
+.superpowers/
+tests/fixtures/scam_sms.*
+eval/results/
+bench_runs/
+
+# all-in-one 測試／實際部署用的 .env（含金鑰與密碼）
+deploy/allinone/.env

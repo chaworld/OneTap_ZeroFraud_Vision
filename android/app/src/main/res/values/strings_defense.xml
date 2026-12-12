@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 主動防禦(本機 VPN 只接管 DNS)的前景服務通知 -->
+    <string name="defense_session_name">主動防禦</string>
+    <string name="defense_channel_name">主動防禦</string>
+    <string name="defense_channel_description">主動防禦開啟時的常駐通知</string>
+    <string name="defense_notification_title">主動防禦已開啟</string>
+    <string name="defense_notification_text">正在檢查網域,詐騙網站會被擋下</string>
+</resources>

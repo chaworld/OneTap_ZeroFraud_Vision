@@ -1,0 +1,6 @@
+google-adk==2.6.3
+anthropic==2.3.0  # 模型名稱以 claude- 開頭時，ADK 的 AnthropicLlm 需要
+fastapi==0.141.1
+uvicorn==0.54.0
+httpx==0.28.1
+python-dotenv==1.2.4

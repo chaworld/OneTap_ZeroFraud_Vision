@@ -1,0 +1,22 @@
+# systemd 單元：搭配既有的反向代理（nginx、Caddy…）使用；反向代理處理 HTTPS，記得在 .env 設 SCAM_TRUST_PROXY=1。
+# 安裝：sudo cp deploy/scam-agent.service /etc/systemd/system/ && sudo systemctl daemon-reload && sudo systemctl enable --now scam-agent
+[Unit]
+Description=OneTap ZeroFraud Vision scam-analysis API
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=scamagent
+WorkingDirectory=/opt/scam-agent
+EnvironmentFile=/opt/scam-agent/.env
+ExecStart=/opt/scam-agent/.venv/bin/python -m scam_agent.api
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=true
+ProtectSystem=strict
+ReadWritePaths=/opt/scam-agent/data
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,35 @@
+<resources>
+    <string name="app_name">一指視界</string>
+
+    <!-- 下載訊息 -->
+    <string name="dl_notification_desc">地端詐騙分析模型</string>
+    <string name="dl_err_storage">無法使用儲存空間</string>
+    <string name="dl_err_space">剩餘空間不足:需要 %1$s GB,目前剩 %2$s GB</string>
+    <string name="dl_err_enqueue">無法開始下載:%1$s</string>
+    <string name="dl_err_failed">下載失敗(代碼 %1$d)</string>
+    <string name="dl_err_size_mismatch">檔案大小不符(%1$d / %2$d bytes),已刪除</string>
+    <string name="dl_err_rename">無法改成正式檔名</string>
+
+    <!-- 分享 -->
+    <string name="share_label">用一指視界分析</string>
+    <string name="appfunctions_display_description">用語音請助理分析螢幕上的訊息或網址是否為詐騙</string>
+    <string name="share_nothing">沒有可分析的內容</string>
+
+    <!-- 語音「分析螢幕」(無障礙服務) -->
+    <string name="screen_reader_label">一指視界:語音分析螢幕</string>
+    <string name="screen_reader_description">開啟後,對 Google 助理說「分析螢幕」,一指視界會讀取你剛才看的畫面文字並分析是否為詐騙。畫面文字只在分析時使用,不會另外保存;密碼欄位不會讀取。</string>
+    <string name="screen_reader_shortcut_label">分析螢幕</string>
+    <string name="screen_reader_enable_hint">請先在無障礙設定開啟「一指視界:語音分析螢幕」</string>
+    <string name="screen_reader_no_snapshot">沒有讀到前一個畫面的文字,請貼上或分享內容</string>
+    <string name="screen_reader_voice_cue">正在幫您分析</string>
+    <string name="screen_reader_voice_no_text">沒有讀到畫面內容,請先打開要檢查的畫面再說一次</string>
+
+    <!-- 分析頁 -->
+    <string name="analysis_running">分析中…</string>
+    <string name="analysis_error">分析失敗:%1$s</string>
+    <string name="analysis_error_oom">記憶體不足,請關閉其他 App 後重試</string>
+    <string name="analysis_history_save_failed">歷史紀錄儲存失敗</string>
+    <string name="analysis_blacklist_updated">165 黑名單 %1$d 筆 · 更新於 %2$s</string>
+    <string name="analysis_blacklist_builtin">165 黑名單 %1$d 筆 · 內建名單</string>
+
+</resources>

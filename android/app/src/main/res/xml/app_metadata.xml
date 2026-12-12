@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- AppFunctions 的 App 層說明:助理先讀這段決定要不要找這個 App。
+     屬性來自 androidx.appfunctions 的 AppFunctionAppMetadata styleable;
+     instructions 的 format 只有 string(不收 @string 參照),所以直接寫字面值。 -->
+<AppFunctionAppMetadata xmlns:appfn="http://schemas.android.com/apk/res-auto"
+    appfn:instructions="一指視界是台灣的防詐騙 App。使用者說「分析螢幕」「這是不是詐騙」「幫我看這則訊息或網址」時,用 analyzeScreen 把使用者螢幕上可見的文字逐字與網址傳入,然後啟動回傳的 openApp 打開一指視界顯示風險判斷。不要自行判定是否詐騙,也不要摘要或改寫畫面文字。"
+    appfn:displayDescription="@string/appfunctions_display_description" />

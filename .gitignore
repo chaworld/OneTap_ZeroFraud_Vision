@@ -1,0 +1,46 @@
+# ---- 機密與本機設定 ----
+.env
+.env.*
+!.env.example
+*.jks
+*.keystore
+keystore.properties
+local.properties
+vpn-dns/config/vpn.env
+vpn-dns/config/adguard.auth
+
+# ---- 工具與紀錄 ----
+.claude/
+agent-logs/
+.firecrawl/
+.playwright-cli/
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db
+*.log
+
+# ---- backend ----
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.adk/
+backend/data/
+
+# ---- android ----
+android/build/
+android/app/build/
+.gradle/
+.kotlin/
+.externalNativeBuild
+.cxx
+*.apk
+*.aab
+
+# ---- vpn-dns 執行期產物 ----
+vpn-dns/runtime/
+vpn-dns/snapshots/
+vpn-dns/clients/
+vpn-dns/.installed-packages
