@@ -1,0 +1,18 @@
+OneTap ZeroFraud Vision（一指視界）
+Copyright 2026 OneTap ZeroFraud Vision contributors
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+This product includes or uses the following third-party materials, which
+remain under their own licenses:
+
+* Noto Sans TC (subset), android/app/src/main/res/font/noto_sans_tc_subset.ttf
+  Licensed under the SIL Open Font License, Version 1.1.
+  Full text: android/app/src/main/assets/licenses/OFL.txt
+
+* 165 詐騙網址資料（android/app/src/main/assets/blacklist_seed.txt 及後端執行期下載的名單）
+  資料來源：內政部警政署 165 反詐騙諮詢專線，政府資料開放平臺 https://data.gov.tw/
+  授權：政府資料開放授權條款－第 1 版 https://data.gov.tw/license
+
+* AdGuard Home（vpn-dns/lib/adguard.sh 安裝時自官方 GitHub Releases 下載，未隨本專案散布）
+  Licensed under the GNU General Public License v3.0.

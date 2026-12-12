@@ -71,3 +71,7 @@ cd android
 | `vpn-dns/config/vpn.env.example` | `vpn-dns/config/vpn.env`（安裝時自動複製） |
 
 文件與範例中的位址一律使用文件保留網段（`192.0.2.0/24`、`203.0.113.0/24`）或 `example.com`，請換成自己的環境。
+
+## 授權
+
+本專案以 [Apache License 2.0](LICENSE) 授權。第三方素材（Noto Sans TC 字型、165 政府開放資料、AdGuard Home）各依其授權，見 [NOTICE](NOTICE)。
