@@ -74,4 +74,4 @@ cd android
 
 ## 授權
 
-本專案以 [Apache License 2.0](LICENSE) 授權。第三方素材（Noto Sans TC 字型、165 政府開放資料、AdGuard Home）各依其授權，見 [NOTICE](NOTICE)。
+本專案以 [MIT License](LICENSE) 授權。第三方素材（Noto Sans TC 字型、165 政府開放資料、AdGuard Home）各依其授權，見 [NOTICE](NOTICE)。
