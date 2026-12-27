@@ -2,6 +2,8 @@
 
 多 AI 代理人架構與雲邊協同的防詐系統。手機端先在地端讀圖、遮蔽個資、比對 165 黑名單並用地端模型判斷；需要時只把遮蔽後的文字送雲端多代理人判讀；另可用 WireGuard VPN + DNS 過濾在整支手機擋下詐騙網站。
 
+A multi-agent, edge-cloud anti-fraud system for Android. The phone reads the image on device, masks personal data, checks it against Taiwan's 165 scam blacklist and judges it with a local model. Only the masked text goes to the cloud agents when needed. An optional WireGuard VPN with DNS filtering blocks scam sites across the whole phone.
+
 ```
 ┌──────────────┐  遮蔽後文字 / 網址（X-API-Key）   ┌──────────────────┐
 │ android/     │ ─────────────────────────────────► │ backend/         │
